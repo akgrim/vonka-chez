@@ -974,25 +974,17 @@ window.addEventListener("keydown", (e) => {
 });
 
 // ==========================================================================
-// 6. SCROLL MASK REVEALS & INITIAL BOOT (Zero-blank hash-jump guarantee)
+// 6. SCROLL MASK REVEALS (Progressive — never hides in-view or #hash content)
 // ==========================================================================
 const revealEls = document.querySelectorAll(".scroll-reveal");
 
-function revealVisibleNow() {
+if ("IntersectionObserver" in window && !appState.reducedMotion && !window.location.hash) {
   const vh = window.innerHeight || 900;
-  revealEls.forEach((el) => {
-    const r = el.getBoundingClientRect();
-    if (r.top < vh + 140 && r.bottom > -140) {
-      el.classList.add("is-visible");
-    }
-  });
-}
-
-if ("IntersectionObserver" in window && !appState.reducedMotion) {
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          entry.target.classList.remove("is-pending");
           entry.target.classList.add("is-visible");
           io.unobserve(entry.target);
         }
@@ -1000,17 +992,15 @@ if ("IntersectionObserver" in window && !appState.reducedMotion) {
     },
     { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
   );
-  revealEls.forEach((el) => io.observe(el));
 
-  // Immediately reveal viewport & hash targets (no blank frame on direct #funnel links)
-  revealVisibleNow();
-  if (window.location.hash) {
-    const target = document.querySelector(window.location.hash);
-    target?.querySelectorAll(".scroll-reveal").forEach((el) => el.classList.add("is-visible"));
-    window.setTimeout(revealVisibleNow, 180);
-  }
-  window.addEventListener("hashchange", () => {
-    window.setTimeout(revealVisibleNow, 60);
+  revealEls.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top > vh + 40) {
+      el.classList.add("is-pending");
+      io.observe(el);
+    } else {
+      el.classList.add("is-visible");
+    }
   });
 } else {
   revealEls.forEach((el) => el.classList.add("is-visible"));

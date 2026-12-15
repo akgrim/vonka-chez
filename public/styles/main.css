@@ -434,14 +434,21 @@ body::before {
   }
 }
 
+/* Progressive scroll-reveal: visible by default; JS only masks items below the fold */
 .scroll-reveal {
-  opacity: 0;
-  clip-path: inset(0 0 12% 0);
-  transform: translateY(16px);
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: none;
   transition:
     opacity 540ms var(--ease-enter),
     clip-path 580ms var(--ease-enter),
     transform 540ms var(--ease-enter);
+}
+
+.scroll-reveal.is-pending {
+  opacity: 0;
+  clip-path: inset(0 0 12% 0);
+  transform: translateY(16px);
 }
 
 .scroll-reveal.is-visible {
@@ -1400,6 +1407,7 @@ body::before {
   line-height: 1.65;
   color: var(--text-secondary);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 0;
 }
 
@@ -1784,6 +1792,23 @@ body::before {
   .hero-cta-row .btn {
     white-space: normal;
     text-align: center;
+    max-width: 100%;
+  }
+
+  .hero-copy,
+  .resin-stage-frame,
+  .concierge-shell,
+  .concierge-inner {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .routing-stage {
+    padding: var(--space-4);
+  }
+
+  .pass-card {
+    padding: var(--space-4);
   }
 
   .provenance-strip,
