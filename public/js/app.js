@@ -974,9 +974,20 @@ window.addEventListener("keydown", (e) => {
 });
 
 // ==========================================================================
-// 6. SCROLL MASK REVEALS & INITIAL BOOT
+// 6. SCROLL MASK REVEALS & INITIAL BOOT (Zero-blank hash-jump guarantee)
 // ==========================================================================
 const revealEls = document.querySelectorAll(".scroll-reveal");
+
+function revealVisibleNow() {
+  const vh = window.innerHeight || 900;
+  revealEls.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < vh + 140 && r.bottom > -140) {
+      el.classList.add("is-visible");
+    }
+  });
+}
+
 if ("IntersectionObserver" in window && !appState.reducedMotion) {
   const io = new IntersectionObserver(
     (entries) => {
@@ -987,9 +998,20 @@ if ("IntersectionObserver" in window && !appState.reducedMotion) {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+    { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
   );
   revealEls.forEach((el) => io.observe(el));
+
+  // Immediately reveal viewport & hash targets (no blank frame on direct #funnel links)
+  revealVisibleNow();
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    target?.querySelectorAll(".scroll-reveal").forEach((el) => el.classList.add("is-visible"));
+    window.setTimeout(revealVisibleNow, 180);
+  }
+  window.addEventListener("hashchange", () => {
+    window.setTimeout(revealVisibleNow, 60);
+  });
 } else {
   revealEls.forEach((el) => el.classList.add("is-visible"));
 }

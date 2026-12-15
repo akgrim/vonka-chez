@@ -113,7 +113,7 @@ float sdResinMonolith(vec3 p) {
   q.z -= dome + rippleWave;
 
   // Sleek gallery monolith proportions (portrait beveled obsidian slab)
-  vec3 b = vec3(0.78, 0.94, 0.145);
+  vec3 b = vec3(0.60, 0.72, 0.145);
   float r = 0.095;
   vec3 d = abs(q) - b;
   return length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0) - r;
@@ -185,9 +185,9 @@ void main() {
   bg += uColA * 0.065 * exp(-bgRad * 2.4);
   bg += uColB * 0.055 * exp(-length(uv - vec2(-0.32, 0.24)) * 2.8);
 
-  // Camera setup
-  vec3 ro = vec3(0.0, 0.0, 3.05);
-  vec3 rd = normalize(vec3(uv, -1.68));
+  // Camera setup (framed slightly above bottom pigment HUD so all 4 3D beveled corners breathe)
+  vec3 ro = vec3(0.0, -0.10, 3.55);
+  vec3 rd = normalize(vec3(uv, -1.72));
 
   // Rotate space inversely so monolith orbits cleanly in 3D
   mat2 rx = rot2(uRot.x);

@@ -29,7 +29,7 @@ body {
     radial-gradient(ellipse 52% 40% at 18% 72%, var(--accent-magenta-soft), transparent 66%);
   color: var(--text-primary);
   line-height: var(--leading-body);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -111,6 +111,7 @@ body::before {
   width: 100%;
   background: var(--resin-seam-gradient);
   opacity: 0.72;
+  forced-color-adjust: none;
 }
 
 .pixel-mark {
@@ -119,6 +120,7 @@ body::before {
   height: 2px;
   vertical-align: middle;
   flex-shrink: 0;
+  forced-color-adjust: none;
 }
 
 .pixel-mark--magenta {
@@ -698,6 +700,7 @@ body::before {
   height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
+  forced-color-adjust: none;
 }
 
 /* ==========================================================================
@@ -1720,6 +1723,12 @@ body::before {
   gap: var(--space-2);
 }
 
+.mobile-dock .btn {
+  min-width: 0;
+  padding: 0 var(--space-2);
+  font-size: 0.74rem;
+}
+
 /* ==========================================================================
    RESPONSIVE CONTINUITY (1440px -> 375px)
    ========================================================================== */
@@ -1751,8 +1760,30 @@ body::before {
 }
 
 @media (max-width: 760px) {
-  .nav-links {
+  .nav-links,
+  .header-enter-cta,
+  .brand-sub {
     display: none;
+  }
+
+  .header-bar {
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .brand-name {
+    font-size: 1.12rem;
+  }
+
+  .eyebrow-tag {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .hero-cta-row .btn {
+    white-space: normal;
+    text-align: center;
   }
 
   .provenance-strip,
