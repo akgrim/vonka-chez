@@ -1,106 +1,52 @@
 /* ==========================================================================
-   VONKA CHEZ — STUDIO DESIGN TOKENS (Single Source of Truth)
-   Perceptual OKLCH color system, obsidian glass elevation, concentric radii,
-   8-point spatial cadence, modular typography, and asymmetric motion curves.
+   VONKA CHEZ — DEEP SPACE OBSIDIAN DESIGN TOKENS
+   Perceptual OKLCH system: deep space black, smoked glass, vibrant shimmer,
+   concentric radii, 8-point rhythm, and zero #000/#FFF halation.
    ========================================================================== */
 
 :root {
-  /* ------------------------------------------------------------------------
-     1. PRIMITIVE PALETTE (OKLCH with sRGB fallbacks via progressive support)
-     Zero #000000/#FFFFFF halation. Neutrals micro-tinted toward cool obsidian
-     (H = 272deg, C = 0.008–0.016) for cohesive gallery-glass depth.
-     ------------------------------------------------------------------------ */
-  --raw-obsidian-950: #09090e;
-  --raw-obsidian-900: #0e0e15;
-  --raw-obsidian-850: #13131d;
-  --raw-obsidian-800: #191926;
-  --raw-obsidian-750: #202131;
+  /* Deep-Space Obsidian Surfaces */
+  --bg-space: #030307;
+  --bg-space-deep: #06060d;
+  --bg-glass-1: rgba(11, 11, 18, 0.72);
+  --bg-glass-2: rgba(18, 18, 29, 0.80);
+  --bg-glass-3: rgba(25, 25, 40, 0.88);
+  --bg-glass-hover: rgba(30, 31, 49, 0.90);
 
-  --raw-pearl-50: #eceef7;
-  --raw-pearl-200: #c3c7da;
-  --raw-pearl-400: #8d93ad;
-  --raw-pearl-600: #5c627a;
+  /* Crisp Pearl Ink Hierarchy (WCAG AA compliant) */
+  --text-primary: #eef0f8;
+  --text-secondary: #a9afc7;
+  --text-muted: #6f7692;
 
-  --raw-magenta-400: #dc6bc2;
-  --raw-magenta-500: #c74ba8;
-  --raw-blue-400: #6697ff;
-  --raw-blue-500: #4678eb;
-  --raw-emerald-400: #59c89f;
-  --raw-amber-400: #dfb062;
+  /* Specular Glass Rims */
+  --border-hairline: rgba(236, 240, 255, 0.08);
+  --border-subtle: rgba(236, 240, 255, 0.14);
+  --border-strong: rgba(236, 240, 255, 0.28);
+  --border-top-rim: rgba(244, 247, 255, 0.22);
 
-  /* Semantic Surface Tiers (Dark Mode: closer = lighter + 1px translucent rim) */
-  --bg-canvas: #09090e;
-  --bg-canvas-elevated: #0e0e15;
-  --bg-glass-1: rgba(17, 17, 26, 0.72);
-  --bg-glass-2: rgba(24, 24, 36, 0.78);
-  --bg-glass-3: rgba(31, 32, 48, 0.86);
-  --bg-glass-hover: rgba(36, 37, 56, 0.88);
-  --bg-glass-active: rgba(42, 43, 64, 0.92);
+  /* Shimmering Space Sparkle Accents */
+  --sparkle-white: #f2f4ff;
+  --sparkle-blue: #5c98ff;
+  --sparkle-magenta: #e85ec8;
 
-  /* Semantic Ink Hierarchy (WCAG AA >= 4.5:1 & APCA Lc 75–90 for body) */
-  --text-primary: #eceef7;
-  --text-secondary: #b9bed4;
-  --text-muted: #8a90ab;
-  --text-subtle: #666c86;
+  /* Shop Pigment Swatch Dots */
+  --swatch-galactic: #458bff;
+  --swatch-rosegold: #e96bb4;
+  --swatch-ocean: #2fd6ff;
+  --swatch-teal: #2dd4b4;
 
-  /* Semantic Borders & Specular Glass Rims */
-  --border-hairline: rgba(232, 236, 255, 0.08);
-  --border-subtle: rgba(232, 236, 255, 0.13);
-  --border-strong: rgba(232, 236, 255, 0.24);
-  --border-specular-top: rgba(240, 244, 255, 0.20);
+  /* Primary & Secondary Doors */
+  --cta-primary-bg: #eef0f8;
+  --cta-primary-bg-hover: #f8f9fe;
+  --cta-primary-ink: #07070c;
+  --focus-ring: #76abff;
 
-  /* Brand Accents (Strictly <= 10% viewport budget — dark-mode attenuated chroma) */
-  --accent-magenta: #dc6bc2;
-  --accent-magenta-soft: rgba(220, 107, 194, 0.14);
-  --accent-magenta-rim: rgba(220, 107, 194, 0.36);
-  --accent-blue: #6697ff;
-  --accent-blue-soft: rgba(102, 151, 255, 0.14);
-  --accent-blue-rim: rgba(102, 151, 255, 0.36);
-  --swatch-abyss: #8fb4ff;
-  --swatch-alchemy: #b87aff;
-
-  /* Primary CTA & Interactive Semantic Roles */
-  --cta-primary-bg: #eceef7;
-  --cta-primary-bg-hover: #f7f8fc;
-  --cta-primary-bg-active: #dce0ee;
-  --cta-primary-ink: #0b0b12;
-  --focus-ring: #7aa6ff;
-
-  /* Harmonized Status Tokens */
-  --status-success: #62cfa6;
-  --status-success-bg: rgba(98, 207, 166, 0.12);
-  --status-warning: #e0b163;
-  --status-danger: #eb7a96;
-  --status-danger-bg: rgba(235, 122, 150, 0.12);
-
-  /* ------------------------------------------------------------------------
-     2. TYPOGRAPHY (Editorial Serif Display + Crisp Sans Body + Technical Mono)
-     Modular Scale: ~1.25 Major Third
-     ------------------------------------------------------------------------ */
-  --font-display: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --text-xs: 0.75rem;      /* 12px */
-  --text-sm: 0.875rem;     /* 14px */
-  --text-base: 1rem;       /* 16px */
-  --text-md: 1.125rem;     /* 18px */
-  --text-lg: 1.375rem;     /* 22px */
-  --text-xl: 1.75rem;      /* 28px */
-  --text-2xl: 2.35rem;     /* 37.6px */
-  --text-3xl: clamp(2.4rem, 5.2vw, 4.4rem);
-
-  --leading-display: 1.03;
-  --leading-heading: 1.16;
-  --leading-body: 1.58;
-
-  --tracking-display: -0.025em;
-  --tracking-heading: -0.015em;
-  --tracking-mono: 0.14em;
-
-  /* ------------------------------------------------------------------------
-     3. 8-POINT GRID & LAW OF PROXIMITY SPACING
-     ------------------------------------------------------------------------ */
+  /* 8-Point Spatial Scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -111,113 +57,53 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-  --space-32: 128px;
 
-  --container-max: 1240px;
-  --container-pad: clamp(20px, 4vw, 48px);
-
-  /* ------------------------------------------------------------------------
-     4. CONCENTRIC BORDER RADII (R_inner = R_outer - P)
-     ------------------------------------------------------------------------ */
+  /* Concentric Radii (R_inner = R_outer - P) */
   --radius-outer: 24px;
   --pad-frame: 12px;
   --radius-inner: calc(var(--radius-outer) - var(--pad-frame)); /* 12px */
   --radius-nested: calc(var(--radius-inner) - 4px);             /* 8px */
-  --radius-chip: 999px;
+  --radius-pill: 999px;
 
-  /* ------------------------------------------------------------------------
-     5. MATERIAL PHYSICS (Obsidian Pour-Resin Glass)
-     ------------------------------------------------------------------------ */
-  --glass-blur: blur(22px) saturate(135%);
-  --glass-blur-heavy: blur(32px) saturate(150%);
-  --glass-sheen: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.065) 0%,
-    rgba(255, 255, 255, 0.015) 36%,
-    rgba(255, 255, 255, 0) 64%,
-    rgba(102, 151, 255, 0.03) 100%
-  );
-  --resin-seam-gradient: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(102, 151, 255, 0.35) 28%,
-    rgba(220, 107, 194, 0.38) 72%,
-    transparent 100%
-  );
-
-  /* ------------------------------------------------------------------------
-     6. MOTION SIGNATURE (Asymmetric Enter / Exit + Interruptible Springs)
-     ------------------------------------------------------------------------ */
+  /* Glass Physics & Motion */
+  --glass-blur: blur(22px) saturate(140%);
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
-  --dur-enter: 280ms;
-  --dur-exit: 150ms;
-  --dur-reveal: 680ms;
-  --dur-pulse: 210ms;
+  --dur-enter: 300ms;
+  --dur-exit: 160ms;
 
-  /* ------------------------------------------------------------------------
-     7. Z-INDEX LAYERS
-     ------------------------------------------------------------------------ */
-  --z-bg-canvas: 0;
-  --z-sparkle: 2;
+  /* Z-Layers */
+  --z-sparkle: 1;
   --z-content: 10;
-  --z-header: 40;
-  --z-mobile-dock: 50;
-  --z-backdrop: 70;
-  --z-drawer: 80;
-  --z-toast: 95;
+  --z-header: 30;
+  --z-splash: 100;
 }
 
-/* Progressive OKLCH Upgrade for Perceptual Uniformity & Wide-Gamut Precision */
 @supports (color: oklch(0.5 0.1 240)) {
   :root {
-    --bg-canvas: oklch(0.118 0.012 272);
-    --bg-canvas-elevated: oklch(0.142 0.014 272);
-    --bg-glass-1: oklch(0.158 0.015 272 / 0.72);
-    --bg-glass-2: oklch(0.188 0.016 272 / 0.78);
-    --bg-glass-3: oklch(0.224 0.018 272 / 0.86);
-    --bg-glass-hover: oklch(0.238 0.020 272 / 0.88);
-    --bg-glass-active: oklch(0.208 0.018 272 / 0.92);
+    --bg-space: oklch(0.062 0.012 272);
+    --bg-space-deep: oklch(0.092 0.015 272);
+    --bg-glass-1: oklch(0.125 0.015 272 / 0.72);
+    --bg-glass-2: oklch(0.162 0.018 272 / 0.80);
+    --bg-glass-3: oklch(0.202 0.020 272 / 0.88);
+    --bg-glass-hover: oklch(0.228 0.022 272 / 0.90);
 
-    --text-primary: oklch(0.935 0.009 272);
-    --text-secondary: oklch(0.795 0.016 272);
-    --text-muted: oklch(0.655 0.018 272);
-    --text-subtle: oklch(0.525 0.016 272);
+    --text-primary: oklch(0.945 0.008 272);
+    --text-secondary: oklch(0.755 0.018 272);
+    --text-muted: oklch(0.565 0.018 272);
 
-    --border-hairline: oklch(0.92 0.01 272 / 0.085);
-    --border-subtle: oklch(0.92 0.01 272 / 0.14);
-    --border-strong: oklch(0.92 0.01 272 / 0.26);
-    --border-specular-top: oklch(0.95 0.012 265 / 0.22);
+    --border-hairline: oklch(0.94 0.01 272 / 0.085);
+    --border-subtle: oklch(0.94 0.01 272 / 0.15);
+    --border-strong: oklch(0.94 0.01 272 / 0.30);
+    --border-top-rim: oklch(0.96 0.01 268 / 0.24);
 
-    /* Attenuated dark-mode chroma for zero optical vibration */
-    --accent-magenta: oklch(0.70 0.175 334);
-    --accent-magenta-soft: oklch(0.70 0.175 334 / 0.13);
-    --accent-magenta-rim: oklch(0.70 0.175 334 / 0.36);
-    --accent-blue: oklch(0.70 0.155 256);
-    --accent-blue-soft: oklch(0.70 0.155 256 / 0.13);
-    --accent-blue-rim: oklch(0.70 0.155 256 / 0.36);
+    --sparkle-white: oklch(0.96 0.008 272);
+    --sparkle-blue: oklch(0.69 0.19 258);
+    --sparkle-magenta: oklch(0.70 0.22 336);
 
-    --cta-primary-bg: oklch(0.94 0.008 272);
-    --cta-primary-bg-hover: oklch(0.975 0.006 272);
-    --cta-primary-bg-active: oklch(0.89 0.010 272);
-    --cta-primary-ink: oklch(0.125 0.014 272);
-    --focus-ring: oklch(0.76 0.14 252);
-
-    --status-success: oklch(0.76 0.12 165);
-    --status-success-bg: oklch(0.76 0.12 165 / 0.12);
-    --status-warning: oklch(0.79 0.11 80);
-    --status-danger: oklch(0.72 0.14 358);
-    --status-danger-bg: oklch(0.72 0.14 358 / 0.12);
-
-    --resin-seam-gradient: linear-gradient(
-      in oklch 90deg,
-      transparent 0%,
-      oklch(0.70 0.155 256 / 0.38) 30%,
-      oklch(0.70 0.175 334 / 0.40) 70%,
-      transparent 100%
-    );
+    --cta-primary-bg: oklch(0.95 0.008 272);
+    --cta-primary-bg-hover: oklch(0.985 0.005 272);
+    --cta-primary-ink: oklch(0.08 0.014 272);
+    --focus-ring: oklch(0.75 0.16 254);
   }
 }

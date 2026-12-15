@@ -1,48 +1,45 @@
 /* ==========================================================================
-   VONKA CHEZ — 3D POUR-RESIN WEBGL ENGINE & PROCEDURAL RESIN PLATES
-   Zero-dependency WebGL ray-marched sculpted epoxy resin monolith with
-   refractive clear-coat, domain-warped pour marbling, micro-glitter crystals,
-   rubber-band 3D drag physics, and graceful 2D fallback.
+   VONKA CHEZ — 3D MAGIC PIGMENTS WEBGL PREVIEW
+   Clamped ±45° orbit from center, zero ripple, live pigment amount control,
+   vibrant luminous mica swirls, and view-reactive shimmering micro-glitter.
    ========================================================================== */
 
-export const PIGMENT_PRESETS = {
-  aurora: {
-    id: "aurora",
-    label: "Obsidian Aurora",
-    code: "MP-01",
-    primary: [0.24, 0.48, 0.96],    // Cobalt Aurora
-    secondary: [0.84, 0.34, 0.74],  // Magenta Mica
-    accent: [0.58, 0.78, 1.0],      // Pearl-Blue Lacing
-    swirl: 1.0,
+export const SHOP_PIGMENTS = {
+  galactic: {
+    id: "galactic",
+    name: "Galactic Blue",
+    primary: [0.14, 0.50, 1.0],     // Electric Galactic Cobalt
+    secondary: [0.95, 0.24, 0.82],  // Cosmic Magenta Shift
+    highlight: [0.76, 0.93, 1.0],   // Diamond Starlight Lacing
+    swirl: 1.08,
   },
-  geode: {
-    id: "geode",
-    label: "Midnight Geode",
-    code: "MP-02",
-    primary: [0.80, 0.30, 0.70],    // Velvet Magenta
-    secondary: [0.34, 0.42, 0.92],  // Deep Indigo
-    accent: [0.94, 0.68, 0.88],     // Quartz Edge
-    swirl: 1.35,
-  },
-  abyss: {
-    id: "abyss",
-    label: "Cobalt Lacing",
-    code: "MP-03",
-    primary: [0.20, 0.56, 0.98],    // Oceanic Cobalt
-    secondary: [0.48, 0.30, 0.82],  // Abyss Violet
-    accent: [0.84, 0.90, 1.0],      // Wave Foam Lacing
-    swirl: 0.85,
-  },
-  alchemy: {
-    id: "alchemy",
-    label: "Transmutation",
-    code: "MP-04",
-    primary: [0.64, 0.28, 0.88],    // Ultraviolet Orchid
-    secondary: [0.26, 0.62, 0.96],  // Electric Cerulean
-    accent: [0.96, 0.48, 0.84],     // Prism Magenta
+  rosegold: {
+    id: "rosegold",
+    name: "Rose Gold",
+    primary: [0.98, 0.28, 0.66],    // Vivid Rose-Magenta
+    secondary: [1.0, 0.72, 0.34],   // Shimmering Warm Gold
+    highlight: [1.0, 0.88, 0.94],   // Pearl Rose Flash
     swirl: 1.18,
   },
+  ocean: {
+    id: "ocean",
+    name: "Ocean Boost",
+    primary: [0.06, 0.84, 1.0],     // Luminous Aqua Cyan
+    secondary: [0.22, 0.36, 1.0],   // Deep Abyss Cobalt
+    highlight: [0.88, 0.98, 1.0],   // Foam Lacing White-Blue
+    swirl: 0.96,
+  },
+  teal: {
+    id: "teal",
+    name: "Golden Teal",
+    primary: [0.06, 0.86, 0.72],    // Jewel Emerald Teal
+    secondary: [1.0, 0.76, 0.24],   // Liquid Gold Mica
+    highlight: [0.86, 1.0, 0.92],   // Bright Prismatic Edge
+    swirl: 1.12,
+  },
 };
+
+const MAX_TILT = Math.PI / 4; // Strict 45 degrees from center
 
 const VERTEX_SHADER = `
 attribute vec2 aPos;
@@ -61,8 +58,7 @@ uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uRot;
 uniform vec2 uPointer;
-uniform float uRipple;
-uniform vec2 uRipplePos;
+uniform float uAmount;
 uniform vec3 uColA;
 uniform vec3 uColB;
 uniform vec3 uColC;
@@ -75,9 +71,15 @@ mat2 rot2(float a) {
 }
 
 float hash21(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
+  p = fract(p * vec2(127.1, 311.7));
   p += dot(p, p + 45.32);
   return fract(p.x * p.y);
+}
+
+vec2 hash22(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.xx + p3.yz) * p3.zy);
 }
 
 float noise(vec2 p) {
@@ -97,24 +99,20 @@ float fbm(vec2 p) {
   mat2 m = mat2(0.80, -0.60, 0.60, 0.80);
   for (int i = 0; i < 4; i++) {
     v += amp * noise(p);
-    p = m * p * 2.04 + vec2(1.7, 3.1);
+    p = m * p * 2.04 + vec2(1.9, 3.4);
     amp *= 0.5;
   }
   return v;
 }
 
-// 3D Rounded Sculpted Resin Slab SDF with subtle cured meniscus doming
-float sdResinMonolith(vec3 p) {
-  // Subtle organic pour-resin dome & sculpted edge undulation
-  float dome = 0.032 * cos(p.x * 2.2) * cos(p.y * 1.9);
-  float rippleDist = length(p.xy - uRipplePos * 1.15);
-  float rippleWave = sin(rippleDist * 14.0 - uTime * 6.0) * exp(-rippleDist * 3.0) * uRipple * 0.018;
+// 3D Rounded Sculpted Resin Specimen (no ripple distortion)
+float sdResinSlab(vec3 p) {
+  float dome = 0.036 * cos(p.x * 2.1) * cos(p.y * 2.1);
   vec3 q = p;
-  q.z -= dome + rippleWave;
+  q.z -= dome;
 
-  // Sleek gallery monolith proportions (portrait beveled obsidian slab)
-  vec3 b = vec3(0.60, 0.72, 0.145);
-  float r = 0.095;
+  vec3 b = vec3(0.76, 0.64, 0.145);
+  float r = 0.105;
   vec3 d = abs(q) - b;
   return length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0) - r;
 }
@@ -122,56 +120,98 @@ float sdResinMonolith(vec3 p) {
 vec3 calcNormal(vec3 p) {
   vec2 e = vec2(0.0022, -0.0022);
   return normalize(
-    e.xyy * sdResinMonolith(p + e.xyy) +
-    e.yyx * sdResinMonolith(p + e.yyx) +
-    e.yxy * sdResinMonolith(p + e.yxy) +
-    e.xxx * sdResinMonolith(p + e.xxx)
+    e.xyy * sdResinSlab(p + e.xyy) +
+    e.yyx * sdResinSlab(p + e.yyx) +
+    e.yxy * sdResinSlab(p + e.yxy) +
+    e.xxx * sdResinSlab(p + e.xxx)
   );
 }
 
-// Multi-strata domain-warped pour resin pigments + suspended micro-glitter
-vec3 sampleResinInterior(vec2 uv, vec3 viewDir, vec3 lightDir, float depthLayer) {
-  float t = uTime * 0.09 * uSwirl;
-  vec2 p = uv * (1.75 + depthLayer * 0.35);
+// Individual faceted glitter crystals that shimmer as viewing/tilt angle shifts
+vec3 sampleGlitterLayer(vec2 uv, vec3 viewDir, vec3 lightDir, float scale, float seedOffset, float density) {
+  vec2 gUv = uv * scale;
+  vec2 id = floor(gUv);
+  vec2 f = fract(gUv) - 0.5;
 
-  // Domain warping for authentic liquid epoxy pour ribbons
+  vec2 rnd = hash22(id + seedOffset);
+  float h = rnd.x;
+
+  // Threshold scales cleanly with Pigment Amount slider
+  float thresh = mix(0.955, 0.825, density);
+  if (h < thresh) return vec3(0.0);
+
+  // Jitter crystal center slightly inside cell so sparkles feel natural, not gridded
+  vec2 offset = (rnd - 0.5) * 0.42;
+  vec2 d = abs(f - offset);
+  float sq = max(d.x, d.y);
+  float core = 1.0 - smoothstep(0.11, 0.26, sq);
+
+  // Each crystal gets its own 3D micro-facet normal -> shimmers crisply on tilt
+  vec3 facetN = normalize(vec3(
+    (rnd.x - 0.5) * 1.6,
+    (rnd.y - 0.5) * 1.6,
+    1.0
+  ));
+  vec3 halfV = normalize(viewDir + lightDir);
+  float facetFlash = pow(max(dot(facetN, halfV), 0.0), 14.0);
+  float twinkle = 0.45 + 0.55 * sin(uTime * (2.6 + rnd.y * 3.8) + h * 62.0 + uRot.y * 11.0 - uRot.x * 9.0);
+  float shimmer = (0.35 + 1.55 * facetFlash) * (0.45 + 0.75 * pow(twinkle, 2.0));
+
+  // Crisp shimmering white, blue, magenta, and active pigment metallic flakes
+  float pick = fract(h * 37.3);
+  vec3 flakeCol =
+    (pick < 0.36) ? vec3(0.96, 0.98, 1.0) :
+    (pick < 0.62) ? uColA * 1.35 :
+    (pick < 0.84) ? uColB * 1.35 :
+    uColC * 1.3;
+
+  return flakeCol * core * shimmer;
+}
+
+// Vibrant domain-warped pigment pour + silky mica iridescence + multi-depth glitter
+vec3 samplePigmentPour(vec2 uv, vec3 viewDir, vec3 lightDir, float depthLayer) {
+  float t = uTime * 0.08 * uSwirl;
+  vec2 p = uv * (1.82 + depthLayer * 0.34);
+
   vec2 q = vec2(
-    fbm(p + vec2(0.0, t * 0.6)),
-    fbm(p + vec2(5.2, -t * 0.45))
+    fbm(p + vec2(0.0, t * 0.55)),
+    fbm(p + vec2(5.2, -t * 0.40))
   );
   vec2 r = vec2(
-    fbm(p + 2.6 * q * uSwirl + vec2(1.7, 9.2) + t * 0.25),
-    fbm(p + 2.4 * q * uSwirl + vec2(8.3, 2.8) - t * 0.22)
+    fbm(p + 2.75 * q * uSwirl + vec2(1.7, 9.2) + t * 0.24),
+    fbm(p + 2.55 * q * uSwirl + vec2(8.3, 2.8) - t * 0.20)
   );
-  float flow = fbm(p + 2.2 * r);
+  float flow = fbm(p + 2.35 * r);
 
-  // Delicate resin lacing filaments (bright thin ridges where pigments separate)
-  float lace = smoothstep(0.60, 0.74, abs(sin((flow * 6.2 + q.x * 2.4) * 3.14159)));
-  lace *= smoothstep(0.32, 0.78, r.y);
+  // Silky pearl-mica sheen that shifts when tilted
+  vec2 flowGrad = normalize(vec2(q.x - r.y, r.x - q.y) + 0.001);
+  float micaSheen = pow(max(dot(flowGrad, normalize(viewDir.xy + lightDir.xy + 0.01)), 0.0), 3.0);
 
-  // Pitch-black obsidian resin body with deep translucent pigment currents
-  vec3 obsidian = vec3(0.024, 0.025, 0.040);
-  float veinA = smoothstep(0.28, 0.76, flow) * smoothstep(0.22, 0.85, q.x);
-  float veinB = smoothstep(0.36, 0.82, r.x) * (1.0 - veinA * 0.45);
+  // Crisp luminous resin lacing veins
+  float lace = smoothstep(0.62, 0.78, abs(sin((flow * 6.4 + q.x * 2.6) * 3.14159)));
+  lace *= smoothstep(0.28, 0.76, r.y);
+
+  // Deep space obsidian resin base
+  vec3 obsidian = vec3(0.012, 0.013, 0.024);
+
+  // Pigment Amount controls coverage, vibrancy, and mica glow
+  float amt = clamp(uAmount, 0.12, 1.0);
+  float spreadA = smoothstep(mix(0.56, 0.20, amt), 0.78, flow) * smoothstep(0.18, 0.85, q.x);
+  float spreadB = smoothstep(mix(0.60, 0.24, amt), 0.82, r.x) * (1.0 - spreadA * 0.38);
 
   vec3 col = obsidian;
-  col = mix(col, uColA * 0.56, veinA * 0.68);
-  col = mix(col, uColB * 0.52, veinB * 0.62);
-  col += uColC * lace * (0.20 + 0.14 * depthLayer);
+  float boost = mix(0.45, 1.28, amt);
+  col = mix(col, uColA * boost, spreadA * mix(0.32, 0.90, amt));
+  col = mix(col, uColB * boost, spreadB * mix(0.28, 0.84, amt));
 
-  // Suspended microscopic pixel-glitter flecks (magenta & cobalt micro-crystals)
-  vec2 cellUv = uv * (68.0 + depthLayer * 26.0);
-  vec2 cid = floor(cellUv);
-  vec2 cf = fract(cellUv) - 0.5;
-  float h = hash21(cid + depthLayer * 19.3);
-  if (h > 0.942) {
-    float sparkDist = max(abs(cf.x), abs(cf.y)); // Crisp tiny square pixel fleck
-    float mask = 1.0 - smoothstep(0.16, 0.34, sparkDist);
-    float glintAngle = sin(uTime * (1.6 + fract(h * 31.7) * 2.2) + h * 40.0 + dot(viewDir.xy, vec2(12.0, 9.0)));
-    float glint = smoothstep(0.55, 0.99, glintAngle);
-    vec3 sparkCol = (fract(h * 17.3) > 0.48) ? vec3(0.95, 0.46, 0.84) : vec3(0.42, 0.68, 1.0);
-    col += sparkCol * mask * glint * 1.15;
-  }
+  // Iridescent mica ribbon glow
+  vec3 micaTint = mix(uColA, uColB, smoothstep(0.25, 0.75, r.y));
+  col += micaTint * micaSheen * (spreadA + spreadB) * 0.42 * amt;
+  col += uColC * lace * (0.24 + 0.22 * depthLayer) * (0.35 + 0.85 * amt);
+
+  // Two distinct sizes of shimmering suspended glitter per depth stratum
+  col += sampleGlitterLayer(uv, viewDir, lightDir, 54.0 + depthLayer * 22.0, depthLayer * 17.3, amt) * (0.65 + 0.45 * amt);
+  col += sampleGlitterLayer(uv, viewDir, lightDir, 96.0 + depthLayer * 30.0, depthLayer * 41.7 + 9.0, amt) * (0.55 + 0.40 * amt);
 
   return col;
 }
@@ -179,17 +219,15 @@ vec3 sampleResinInterior(vec2 uv, vec3 viewDir, vec3 lightDir, float depthLayer)
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
 
-  // Pitch-black gallery ambient backdrop with whisper-soft chromatic halo
+  // Deep-space pitch-black backdrop with faint pigment aura
   float bgRad = length(uv);
-  vec3 bg = vec3(0.032, 0.033, 0.050);
-  bg += uColA * 0.065 * exp(-bgRad * 2.4);
-  bg += uColB * 0.055 * exp(-length(uv - vec2(-0.32, 0.24)) * 2.8);
+  vec3 bg = vec3(0.012, 0.012, 0.024);
+  bg += uColA * (0.04 + 0.05 * uAmount) * exp(-bgRad * 2.5);
+  bg += uColB * (0.03 + 0.04 * uAmount) * exp(-length(uv - vec2(-0.28, 0.22)) * 2.9);
 
-  // Camera setup (framed slightly above bottom pigment HUD so all 4 3D beveled corners breathe)
-  vec3 ro = vec3(0.0, -0.10, 3.55);
-  vec3 rd = normalize(vec3(uv, -1.72));
+  vec3 ro = vec3(0.0, 0.0, 3.20);
+  vec3 rd = normalize(vec3(uv, -1.78));
 
-  // Rotate space inversely so monolith orbits cleanly in 3D
   mat2 rx = rot2(uRot.x);
   mat2 ry = rot2(uRot.y);
 
@@ -200,18 +238,17 @@ void main() {
   rRo.xz = ry * rRo.xz;
   rRd.xz = ry * rRd.xz;
 
-  // Ray march the 3D resin monolith
   float t = 0.0;
   float d = 0.0;
   bool hit = false;
   for (int i = 0; i < 64; i++) {
     vec3 p = rRo + rRd * t;
-    d = sdResinMonolith(p);
+    d = sdResinSlab(p);
     if (d < 0.0014) {
       hit = true;
       break;
     }
-    if (t > 6.5) break;
+    if (t > 6.2) break;
     t += d * 0.92;
   }
 
@@ -222,177 +259,158 @@ void main() {
     vec3 n = calcNormal(p);
     vec3 v = -rRd;
 
-    // Key & rim gallery lights subtly follow pointer
-    vec3 keyLight = normalize(vec3(0.65 + uPointer.x * 0.75, 0.85 + uPointer.y * 0.55, 1.25));
-    vec3 rimLight = normalize(vec3(-0.9, -0.5, 0.6));
+    vec3 keyLight = normalize(vec3(0.60 + uPointer.x * 0.70, 0.85 + uPointer.y * 0.55, 1.35));
+    vec3 rimLight = normalize(vec3(-0.85, -0.55, 0.65));
 
-    // Refracted parallax sampling across 3 internal epoxy resin layers
+    // Refracted 3-layer parallax interior (real epoxy IOR ~1.48)
     vec3 refr = refract(rRd, n, 1.0 / 1.48);
-    vec2 uvLayer0 = p.xy + refr.xy * 0.04;
-    vec2 uvLayer1 = p.xy + refr.xy * 0.13;
-    vec2 uvLayer2 = p.xy + refr.xy * 0.24;
+    vec3 layer0 = samplePigmentPour(p.xy + refr.xy * 0.04, v, keyLight, 0.0);
+    vec3 layer1 = samplePigmentPour(p.xy + refr.xy * 0.13, v, keyLight, 1.0);
+    vec3 layer2 = samplePigmentPour(p.xy + refr.xy * 0.23, v, keyLight, 2.0);
 
-    vec3 resin0 = sampleResinInterior(uvLayer0, v, keyLight, 0.0);
-    vec3 resin1 = sampleResinInterior(uvLayer1, v, keyLight, 1.0);
-    vec3 resin2 = sampleResinInterior(uvLayer2, v, keyLight, 2.0);
+    vec3 interior = layer0 * 0.50 + layer1 * 0.36 + layer2 * 0.26;
 
-    vec3 interior = resin0 * 0.52 + resin1 * 0.34 + resin2 * 0.24;
-
-    // Beveled crystal-clear resin edge glow (internal total reflection feel)
+    // Glossy cured glass Fresnel & specular rim
     float edgeMask = 1.0 - abs(n.z);
-    float fresnel = pow(1.0 - max(dot(n, v), 0.0), 4.0);
-
-    // Glossy clear-coat studio softbox specular reflection
+    float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.6);
     vec3 hKey = normalize(keyLight + v);
-    float specSharp = pow(max(dot(n, hKey), 0.0), 110.0);
-    float specBroad = pow(max(dot(n, hKey), 0.0), 22.0);
+    float specSharp = pow(max(dot(n, hKey), 0.0), 120.0);
+    float specBroad = pow(max(dot(n, hKey), 0.0), 24.0);
 
-    // Gallery softbox reflection strip across curved cured meniscus
     vec3 refl = reflect(-v, n);
-    float studioStrip = smoothstep(0.45, 0.92, refl.y) * smoothstep(0.25, 0.88, 1.0 - abs(refl.x - 0.18));
+    float softbox = smoothstep(0.42, 0.90, refl.y) * smoothstep(0.20, 0.88, 1.0 - abs(refl.x - 0.15));
 
-    // Subtle rim light tinted cobalt/magenta along beveled glass edges
-    float rimSpec = pow(max(dot(n, normalize(rimLight + v)), 0.0), 18.0);
-    vec3 rimTint = mix(uColA, uColB, smoothstep(-0.6, 0.6, p.y));
+    float rimSpec = pow(max(dot(n, normalize(rimLight + v)), 0.0), 16.0);
+    vec3 rimTint = mix(uColA, uColB, smoothstep(-0.55, 0.55, p.x));
 
     col = interior;
-    col += rimTint * (fresnel * 0.58 + edgeMask * 0.16);
-    col += rimTint * rimSpec * 0.28;
-    col += vec3(0.92, 0.94, 1.0) * (specSharp * 0.95 + specBroad * 0.16 + studioStrip * 0.12);
+    col += rimTint * (fresnel * 0.68 + edgeMask * 0.20) * (0.45 + 0.55 * uAmount);
+    col += rimTint * rimSpec * 0.34;
+    col += vec3(0.96, 0.97, 1.0) * (specSharp * 1.05 + specBroad * 0.18 + softbox * 0.12);
 
-    // Soft internal depth vignette near slab boundary
-    float edgeDark = smoothstep(0.95, 0.25, length(p.xy * vec2(0.95, 0.82)));
-    col = mix(col * 0.78, col, 0.35 + 0.65 * edgeDark);
+    float edgeVignette = smoothstep(1.02, 0.22, length(p.xy * vec2(0.88, 0.96)));
+    col = mix(col * 0.80, col, 0.35 + 0.65 * edgeVignette);
   } else {
-    // Subtle dark contact aura around the floating monolith
     float aura = exp(-max(d, 0.0) * 6.5);
-    col += mix(uColA, uColB, vUv.x) * aura * 0.12;
+    col += mix(uColA, uColB, vUv.x) * aura * (0.09 + 0.09 * uAmount);
   }
 
-  // Gentle filmic tone-curve & zero-halation obsidian floor
-  col = col / (col + vec3(0.85));
-  col = pow(max(col, 0.0), vec3(0.92));
+  // Vibrant jewel tone-mapping preserving crisp highlights
+  col = col / (col + vec3(0.76));
+  col = pow(max(col, 0.0), vec3(0.90));
 
   gl_FragColor = vec4(col, 1.0);
 }
 `;
 
-export function createResinMonolith(canvas, options = {}) {
+export function createPigmentPreview(canvas, options = {}) {
   const gl = canvas.getContext("webgl", {
     antialias: true,
     alpha: false,
     powerPreference: "high-performance",
   });
 
+  const startPreset = SHOP_PIGMENTS[options.initialPreset || "galactic"] || SHOP_PIGMENTS.galactic;
+
   const state = {
-    preset: PIGMENT_PRESETS[options.initialPreset || "aurora"],
-    curA: [...PIGMENT_PRESETS[options.initialPreset || "aurora"].primary],
-    curB: [...PIGMENT_PRESETS[options.initialPreset || "aurora"].secondary],
-    curC: [...PIGMENT_PRESETS[options.initialPreset || "aurora"].accent],
-    curSwirl: PIGMENT_PRESETS[options.initialPreset || "aurora"].swirl,
-    rotX: 0.12,
-    rotY: -0.22,
-    targetRotX: 0.12,
-    targetRotY: -0.22,
+    preset: startPreset,
+    curA: [...startPreset.primary],
+    curB: [...startPreset.secondary],
+    curC: [...startPreset.highlight],
+    curSwirl: startPreset.swirl,
+    amount: typeof options.initialAmount === "number" ? options.initialAmount : 0.78,
+    curAmount: typeof options.initialAmount === "number" ? options.initialAmount : 0.78,
+    rotX: 0.10,
+    rotY: -0.18,
+    targetRotX: 0.10,
+    targetRotY: -0.18,
     pointerX: 0,
     pointerY: 0,
-    ripple: 0,
-    rippleX: 0,
-    rippleY: 0,
     dragging: false,
     lastX: 0,
     lastY: 0,
     reducedMotion: Boolean(options.reducedMotion),
     time: 0,
     raf: 0,
-    isFallback: false,
   };
 
-  function setPreset(presetKey) {
-    const next = PIGMENT_PRESETS[presetKey];
+  const clampTilt = (val) => Math.max(-MAX_TILT, Math.min(MAX_TILT, val));
+
+  function setPreset(key) {
+    const next = SHOP_PIGMENTS[key];
     if (!next) return;
     state.preset = next;
-    state.ripple = Math.max(state.ripple, 0.75);
-    state.rippleX = 0;
-    state.rippleY = 0;
+  }
+
+  function setAmount(normalized) {
+    state.amount = Math.max(0.15, Math.min(1.0, normalized));
   }
 
   function setReducedMotion(flag) {
     state.reducedMotion = Boolean(flag);
   }
 
-  // Interactive 3D Pointer & Rubber-Band Drag Controls
-  function bindControls() {
-    const parent = canvas.parentElement || canvas;
+  // Drag-to-orbit strictly clamped to ±45 degrees from center (zero ripple)
+  const parent = canvas.parentElement || canvas;
 
-    parent.addEventListener("pointerdown", (e) => {
-      state.dragging = true;
-      state.lastX = e.clientX;
-      state.lastY = e.clientY;
-      const rect = canvas.getBoundingClientRect();
-      state.rippleX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      state.rippleY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-      state.ripple = 1.0;
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-        if (nx >= -1.4 && nx <= 1.4 && ny >= -1.4 && ny <= 1.4) {
-          state.pointerX = Math.max(-1, Math.min(1, nx));
-          state.pointerY = Math.max(-1, Math.min(1, ny));
-        }
+  parent.addEventListener("pointerdown", (e) => {
+    state.dragging = true;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+    if (parent.setPointerCapture) {
+      try {
+        parent.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore synthetic pointer capture issues
       }
+    }
+  });
 
-      if (!state.dragging) return;
-      const dx = e.clientX - state.lastX;
-      const dy = e.clientY - state.lastY;
-      state.lastX = e.clientX;
-      state.lastY = e.clientY;
+  parent.addEventListener("pointermove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      state.pointerX = Math.max(-1, Math.min(1, nx));
+      state.pointerY = Math.max(-1, Math.min(1, ny));
+    }
 
-      // Rubber-band damped resistance beyond ±0.72 rad
-      const resistY = Math.abs(state.targetRotY) > 0.72 ? 0.32 : 1.0;
-      const resistX = Math.abs(state.targetRotX) > 0.58 ? 0.32 : 1.0;
-      state.targetRotY += dx * 0.0068 * resistY;
-      state.targetRotX += dy * 0.0058 * resistX;
-    });
+    if (!state.dragging) return;
+    const dx = e.clientX - state.lastX;
+    const dy = e.clientY - state.lastY;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
 
-    const endDrag = () => {
-      if (!state.dragging) return;
-      state.dragging = false;
-      // Spring snap-back inside ergonomic gallery viewing bounds
-      state.targetRotY = Math.max(-0.68, Math.min(0.68, state.targetRotY));
-      state.targetRotX = Math.max(-0.52, Math.min(0.52, state.targetRotX));
-    };
+    state.targetRotY = clampTilt(state.targetRotY + dx * 0.0055);
+    state.targetRotX = clampTilt(state.targetRotX + dy * 0.0055);
+  });
 
-    window.addEventListener("pointerup", endDrag);
-    window.addEventListener("pointercancel", endDrag);
-  }
+  const endDrag = () => {
+    state.dragging = false;
+  };
+  parent.addEventListener("pointerup", endDrag);
+  parent.addEventListener("pointercancel", endDrag);
+  window.addEventListener("pointerup", endDrag);
 
-  bindControls();
-
-  // Graceful 2D Canvas Pour-Resin Fallback if WebGL unavailable
+  // Graceful 2D fallback if WebGL is unavailable
   if (!gl) {
-    state.isFallback = true;
     const ctx = canvas.getContext("2d");
     const drawFallback = () => {
       if (!ctx) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      renderResinPlate(canvas, {
-        seed: 7,
-        primary: state.preset.primary,
-        secondary: state.preset.secondary,
-        accent: state.preset.accent,
-        variant: "aurora",
-      });
+      const w = Math.max(1, canvas.clientWidth);
+      const h = Math.max(1, canvas.clientHeight);
+      canvas.width = w;
+      canvas.height = h;
+      const g = ctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, w * 0.55);
+      const a = state.preset.primary.map((v) => Math.round(v * 255));
+      const b = state.preset.secondary.map((v) => Math.round(v * 255));
+      g.addColorStop(0, `rgba(${a[0]},${a[1]},${a[2]},${0.55 * state.amount})`);
+      g.addColorStop(0.55, `rgba(${b[0]},${b[1]},${b[2]},${0.40 * state.amount})`);
+      g.addColorStop(1, "#040409");
+      ctx.fillStyle = "#040409";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
     };
     drawFallback();
     window.addEventListener("resize", drawFallback);
@@ -401,18 +419,20 @@ export function createResinMonolith(canvas, options = {}) {
         setPreset(k);
         drawFallback();
       },
+      setAmount(v) {
+        setAmount(v);
+        drawFallback();
+      },
       setReducedMotion,
-      isWebGL: false,
     };
   }
 
-  // Compile Shaders
   function compile(type, source) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      console.error("Resin shader compile error:", gl.getShaderInfoLog(shader));
+      console.error("Pigment shader error:", gl.getShaderInfoLog(shader));
       return null;
     }
     return shader;
@@ -420,17 +440,15 @@ export function createResinMonolith(canvas, options = {}) {
 
   const vs = compile(gl.VERTEX_SHADER, VERTEX_SHADER);
   const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-  if (!vs || !fs) {
-    return { setPreset, setReducedMotion, isWebGL: false };
-  }
+  if (!vs || !fs) return { setPreset, setAmount, setReducedMotion };
 
   const program = gl.createProgram();
   gl.attachShader(program, vs);
   gl.attachShader(program, fs);
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.error("Resin shader link error:", gl.getProgramInfoLog(program));
-    return { setPreset, setReducedMotion, isWebGL: false };
+    console.error("Pigment link error:", gl.getProgramInfoLog(program));
+    return { setPreset, setAmount, setReducedMotion };
   }
 
   gl.useProgram(program);
@@ -452,8 +470,7 @@ export function createResinMonolith(canvas, options = {}) {
     time: gl.getUniformLocation(program, "uTime"),
     rot: gl.getUniformLocation(program, "uRot"),
     pointer: gl.getUniformLocation(program, "uPointer"),
-    ripple: gl.getUniformLocation(program, "uRipple"),
-    ripplePos: gl.getUniformLocation(program, "uRipplePos"),
+    amount: gl.getUniformLocation(program, "uAmount"),
     colA: gl.getUniformLocation(program, "uColA"),
     colB: gl.getUniformLocation(program, "uColB"),
     colC: gl.getUniformLocation(program, "uColC"),
@@ -476,45 +493,41 @@ export function createResinMonolith(canvas, options = {}) {
   function tick(ts) {
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
-
     resize();
 
     if (!state.reducedMotion) {
       state.time += dt;
     }
 
-    // Smooth pigment cross-melt (interruptible lerp)
-    const lerpRate = Math.min(1, dt * 4.5);
+    const lerp = Math.min(1, dt * 5.0);
     for (let i = 0; i < 3; i++) {
-      state.curA[i] += (state.preset.primary[i] - state.curA[i]) * lerpRate;
-      state.curB[i] += (state.preset.secondary[i] - state.curB[i]) * lerpRate;
-      state.curC[i] += (state.preset.accent[i] - state.curC[i]) * lerpRate;
+      state.curA[i] += (state.preset.primary[i] - state.curA[i]) * lerp;
+      state.curB[i] += (state.preset.secondary[i] - state.curB[i]) * lerp;
+      state.curC[i] += (state.preset.highlight[i] - state.curC[i]) * lerp;
     }
-    state.curSwirl += (state.preset.swirl - state.curSwirl) * lerpRate;
+    state.curSwirl += (state.preset.swirl - state.curSwirl) * lerp;
+    state.curAmount += (state.amount - state.curAmount) * Math.min(1, dt * 9.0);
 
-    // Idle sculptural breathing + pointer hover tilt
-    const idleY = state.reducedMotion ? -0.18 : Math.sin(state.time * 0.42) * 0.20;
-    const idleX = state.reducedMotion ? 0.10 : Math.cos(state.time * 0.34) * 0.08 + 0.10;
-    const desiredY = state.dragging ? state.targetRotY : state.targetRotY * 0.35 + idleY + state.pointerX * 0.20;
-    const desiredX = state.dragging ? state.targetRotX : state.targetRotX * 0.35 + idleX - state.pointerY * 0.15;
+    // Subtle breathing hover strictly within ±45 degrees
+    const idleY = state.reducedMotion ? -0.14 : Math.sin(state.time * 0.45) * 0.14;
+    const idleX = state.reducedMotion ? 0.08 : Math.cos(state.time * 0.36) * 0.07 + 0.06;
 
-    const spring = Math.min(1, dt * (state.dragging ? 12.0 : 5.2));
-    state.rotY += (desiredY - state.rotY) * spring;
-    state.rotX += (desiredX - state.rotX) * spring;
+    const desiredY = state.dragging
+      ? state.targetRotY
+      : clampTilt(state.targetRotY * 0.55 + idleY + state.pointerX * 0.14);
+    const desiredX = state.dragging
+      ? state.targetRotX
+      : clampTilt(state.targetRotX * 0.55 + idleX - state.pointerY * 0.11);
 
-    if (!state.dragging) {
-      state.targetRotY *= Math.pow(0.2, dt);
-      state.targetRotX *= Math.pow(0.2, dt);
-    }
-
-    state.ripple *= Math.pow(0.08, dt);
+    const spring = Math.min(1, dt * (state.dragging ? 12.0 : 5.5));
+    state.rotY = clampTilt(state.rotY + (desiredY - state.rotY) * spring);
+    state.rotX = clampTilt(state.rotX + (desiredX - state.rotX) * spring);
 
     gl.uniform2f(loc.res, canvas.width, canvas.height);
     gl.uniform1f(loc.time, state.time);
     gl.uniform2f(loc.rot, state.rotX, state.rotY);
     gl.uniform2f(loc.pointer, state.pointerX, state.pointerY);
-    gl.uniform1f(loc.ripple, state.ripple);
-    gl.uniform2f(loc.ripplePos, state.rippleX, state.rippleY);
+    gl.uniform1f(loc.amount, state.curAmount);
     gl.uniform3fv(loc.colA, state.curA);
     gl.uniform3fv(loc.colB, state.curB);
     gl.uniform3fv(loc.colC, state.curC);
@@ -529,130 +542,10 @@ export function createResinMonolith(canvas, options = {}) {
 
   return {
     setPreset,
+    setAmount,
     setReducedMotion,
-    isWebGL: true,
     destroy() {
       cancelAnimationFrame(state.raf);
     },
   };
-}
-
-/* ==========================================================================
-   PROCEDURAL POUR-RESIN EXHIBITION PLATES (Zero External Image Failures, Zero CLS)
-   Renders glossy layered resin veins, geode rings, lacing cells, & micro-glitter.
-   ========================================================================== */
-export function renderResinPlate(canvas, config) {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const w = 640;
-  const h = 512;
-  canvas.width = w;
-  canvas.height = h;
-
-  const seed = config.seed || 1;
-  const rand = (n) => {
-    const x = Math.sin(seed * 91.7 + n * 127.1) * 43758.5453;
-    return x - Math.floor(x);
-  };
-
-  const toRgb = (arr, alpha = 1) =>
-    `rgba(${Math.round(arr[0] * 255)}, ${Math.round(arr[1] * 255)}, ${Math.round(arr[2] * 255)}, ${alpha})`;
-
-  // 1. Pitch-black obsidian poured base
-  const baseGrad = ctx.createLinearGradient(0, 0, w, h);
-  baseGrad.addColorStop(0, "#08080e");
-  baseGrad.addColorStop(0.55, "#0d0d17");
-  baseGrad.addColorStop(1, "#07070c");
-  ctx.fillStyle = baseGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  // 2. Deep translucent resin pigment clouds
-  ctx.save();
-  ctx.globalCompositeOperation = "screen";
-  for (let i = 0; i < 6; i++) {
-    const cx = w * (0.15 + rand(i * 3 + 1) * 0.72);
-    const cy = h * (0.14 + rand(i * 3 + 2) * 0.72);
-    const rad = w * (0.28 + rand(i * 3 + 3) * 0.34);
-    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad);
-    const col = i % 2 === 0 ? config.primary : config.secondary;
-    g.addColorStop(0, toRgb(col, 0.34));
-    g.addColorStop(0.52, toRgb(col, 0.11));
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-  }
-  ctx.restore();
-
-  // 3. Layered fluid pour ribbons / geode contours / ocean lacing
-  ctx.save();
-  const ribbons = config.variant === "geode" ? 28 : 22;
-  for (let i = 0; i < ribbons; i++) {
-    const t = i / ribbons;
-    ctx.beginPath();
-    if (config.variant === "geode") {
-      const cx = w * (0.48 + (rand(9) - 0.5) * 0.18);
-      const cy = h * (0.52 + (rand(11) - 0.5) * 0.18);
-      const rx = 38 + t * w * 0.44;
-      const ry = 28 + t * h * 0.42;
-      for (let a = 0; a <= 72; a++) {
-        const ang = (a / 72) * Math.PI * 2;
-        const wob =
-          1 +
-          Math.sin(ang * 3 + seed + t * 5) * 0.08 +
-          Math.cos(ang * 5 - t * 4) * 0.045;
-        const px = cx + Math.cos(ang) * rx * wob;
-        const py = cy + Math.sin(ang) * ry * wob;
-        if (a === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-    } else {
-      const baseY = h * (-0.08 + t * 1.18);
-      const amp = 26 + rand(i + 20) * 44;
-      const freq = 0.0055 + rand(i + 40) * 0.0055;
-      const phase = seed * 1.9 + i * 0.52;
-      for (let x = -16; x <= w + 16; x += 14) {
-        const y =
-          baseY +
-          Math.sin(x * freq + phase) * amp +
-          Math.cos(x * freq * 1.9 - phase * 0.7) * (amp * 0.42);
-        if (x === -16) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-    }
-
-    const col =
-      i % 5 === 0
-        ? config.accent
-        : i % 2 === 0
-        ? config.primary
-        : config.secondary;
-    ctx.strokeStyle = toRgb(col, i % 5 === 0 ? 0.34 : 0.22);
-    ctx.lineWidth = i % 5 === 0 ? 1.5 : 3.4 + rand(i + 70) * 8.5;
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // 4. Tiny sparse magenta & blue pixel-sparkle glitter suspended in clear-coat
-  for (let i = 0; i < 68; i++) {
-    const px = Math.floor(rand(i * 5 + 100) * w);
-    const py = Math.floor(rand(i * 5 + 101) * h);
-    const size = rand(i * 5 + 102) > 0.72 ? 2 : 1;
-    const isMag = rand(i * 5 + 103) > 0.48;
-    const alpha = 0.32 + rand(i * 5 + 104) * 0.62;
-    ctx.fillStyle = isMag
-      ? `rgba(220, 107, 194, ${alpha})`
-      : `rgba(102, 151, 255, ${alpha})`;
-    ctx.fillRect(px, py, size, size);
-  }
-
-  // 5. Glossy epoxy glass topcoat specular sweep
-  const sheen = ctx.createLinearGradient(0, 0, w * 0.85, h * 0.75);
-  sheen.addColorStop(0, "rgba(240, 244, 255, 0.11)");
-  sheen.addColorStop(0.24, "rgba(240, 244, 255, 0.025)");
-  sheen.addColorStop(0.45, "rgba(0, 0, 0, 0)");
-  sheen.addColorStop(1, "rgba(102, 151, 255, 0.04)");
-  ctx.fillStyle = sheen;
-  ctx.fillRect(0, 0, w, h);
 }

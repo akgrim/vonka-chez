@@ -3,970 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>VONKA CHEZ — Contemporary Pour-Resin Artist | Official Studio Portal</title>
+  <title>VONKA CHEZ — Resin Art &amp; Magic Pigments</title>
   <meta
     name="description"
-    content="Official studio portal for contemporary pour-resin and mixed-media artist Vonka Chez (@vonka_chez · vonkachez.com). Step directly into original resin works, bespoke commissions, Magic Pigments, or live studio pours."
+    content="Vonka Chez — contemporary pour-resin artist and creator of Magic Pigments. Visit vonkachez.com or follow @vonka_chez on Instagram."
   />
-  <meta name="theme-color" content="#09090e" />
-
-  <!-- Open Graph / Social Cohesion -->
+  <meta name="theme-color" content="#030307" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VONKA CHEZ — Sculptural Pour-Resin Works & Studio Portal" />
-  <meta
-    property="og:description"
-    content="Pitch-black obsidian glass portal for artist Vonka Chez. Collect original resin works, commission bespoke pieces, shop Magic Pigments, or step into live pours on @vonka_chez."
-  />
+  <meta property="og:title" content="VONKA CHEZ — Resin Art &amp; Magic Pigments" />
+  <meta property="og:description" content="Hand-poured resin art and Magic Pigments by Vonka Chez. Explore vonkachez.com or @vonka_chez." />
   <meta property="og:url" content="https://www.vonkachez.com/" />
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-  <!-- Editorial Serif + Crisp Sans + Monospace Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/main.css" />
 </head>
-<body>
-  <a class="skip-link" href="#funnel">Skip to Studio Lane Finder</a>
+<body class="splash-active">
+  <!-- Sparkle-Glitter Splash Screen with Vonka Logo -->
+  <div class="splash-screen" id="splash" role="dialog" aria-label="Vonka Chez welcome">
+    <canvas id="splash-sparkle-canvas" aria-hidden="true"></canvas>
+    <div class="splash-mark">
+      <div class="splash-emblem" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
+          <path d="M5.5 9.5L12 23.5L18.5 9.5" stroke="#EEF0F8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M26 12C24.8 10.2 22.8 9.3 20.6 9.8C18.1 10.4 16.6 13.1 17 16.2C17.4 19.6 19.8 22 22.7 22C24.2 22 25.4 21.3 26.2 20.2" stroke="#EEF0F8" stroke-width="1.55" stroke-linecap="round" />
+          <rect x="24.5" y="5.5" width="2.2" height="2.2" fill="#E85EC8" />
+          <rect x="5" y="24" width="2.2" height="2.2" fill="#5C98FF" />
+        </svg>
+      </div>
+      <p class="splash-wordmark">Vonka Chez</p>
+      <p class="splash-sub">Resin · Light · Pigment</p>
+    </div>
+  </div>
 
-  <!-- Ultra-Minimal Magenta & Cobalt Pixel-Sparkle Layer -->
+  <!-- Deep-Space Shimmering White / Blue / Magenta Sparkle Canvas -->
   <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
 
-  <!-- Sticky Obsidian-Glass Header -->
+  <!-- Minimal Floating Header -->
   <header class="site-header">
-    <div class="container">
-      <div class="header-bar">
-        <a class="brand-lockup" href="#top" aria-label="Vonka Chez Studio Portal Home">
-          <span class="brand-monogram" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-              <path d="M5.5 9.5L12 23.5L18.5 9.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M26 12C24.8 10.2 22.8 9.3 20.6 9.8C18.1 10.4 16.6 13.1 17 16.2C17.4 19.6 19.8 22 22.7 22C24.2 22 25.4 21.3 26.2 20.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-              <rect x="24.5" y="5.5" width="2.2" height="2.2" fill="var(--accent-magenta)" />
-              <rect x="5" y="24" width="2.2" height="2.2" fill="var(--accent-blue)" />
-            </svg>
-          </span>
-          <span class="brand-wordmark">
-            <span class="brand-name">Vonka Chez</span>
-            <span class="brand-sub">Studio Portal · Yardley, PA</span>
-          </span>
-        </a>
+    <div class="header-inner">
+      <a class="brand-pill" href="#top" aria-label="Vonka Chez Home">
+        <span class="brand-monogram" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+            <path d="M5.5 9.5L12 23.5L18.5 9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M26 12C24.8 10.2 22.8 9.3 20.6 9.8C18.1 10.4 16.6 13.1 17 16.2C17.4 19.6 19.8 22 22.7 22C24.2 22 25.4 21.3 26.2 20.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">Vonka Chez</span>
+      </a>
 
-        <nav class="nav-links" aria-label="Primary studio sections">
-          <a class="nav-link" href="#funnel">Find Your Lane</a>
-          <a class="nav-link" href="#works">Exhibition</a>
-          <a class="nav-link" href="#tiers">Acquire</a>
-          <a class="nav-link" href="#monograph">Monograph</a>
-        </nav>
-
-        <div class="header-actions">
-          <button
-            type="button"
-            class="btn btn--ghost btn--sm"
-            id="open-dossier-btn"
-            aria-haspopup="dialog"
-            aria-controls="dossier-drawer"
-          >
-            <span>Dossier</span>
-            <span class="tabular" id="dossier-count" aria-live="polite">(0)</span>
-          </button>
-
-          <button
-            type="button"
-            class="btn btn--ghost btn--icon"
-            id="motion-toggle-btn"
-            aria-pressed="false"
-            aria-label="Pause ambient motion"
-            title="Toggle ambient motion (M)"
-          >
-            <span class="icon-swap" id="motion-icon-swap" aria-hidden="true">
-              <svg class="icon-default" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="4" width="4" height="16" rx="1" />
-                <rect x="14" y="4" width="4" height="16" rx="1" />
-              </svg>
-              <svg class="icon-alt icon-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="6 4 20 12 6 20 6 4" />
-              </svg>
-            </span>
-          </button>
-
-          <a class="btn btn--primary btn--sm header-enter-cta" href="#funnel">
-            <span>Enter Studio</span>
-            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m13 6 6 6-6 6" />
-            </svg>
-          </a>
-        </div>
-      </div>
+      <nav class="header-doors" aria-label="Official links">
+        <a class="header-door-link" href="https://www.vonkachez.com/" target="_blank" rel="noopener noreferrer">Website</a>
+        <a class="header-door-link" href="https://www.instagram.com/vonka_chez/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- ====================================================================
-         01. HERO — 5-SECOND CLARITY + 3D SCULPTED POUR-RESIN MONOLITH
-         ==================================================================== -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow-tag reveal-line" style="--stage-delay: 20ms;">
-              <span class="pixel-mark pixel-mark--blue" aria-hidden="true"></span>
-              <span>Contemporary Pour-Resin &amp; Mixed-Media Atelier</span>
-              <span class="pixel-mark pixel-mark--magenta" aria-hidden="true"></span>
-            </div>
-
-            <h1 class="hero-title" id="hero-heading">
-              <span class="reveal-mask"><span class="reveal-line" style="--stage-delay: 70ms;">Sculptural Resin</span></span>
-              <span class="reveal-mask"><span class="reveal-line" style="--stage-delay: 125ms;"><em>Cast in Liquid Light.</em></span></span>
-            </h1>
-
-            <p class="hero-lead reveal-line" style="--stage-delay: 180ms;">
-              Official studio portal for <strong>Vonka Chez</strong> — creating glass-cured aurora tables,
-              geode panels, macro photography, and proprietary Magic Pigments along the Delaware River.
-              Select your lane below to go straight to the right gallery, commission desk, or live studio stream.
-            </p>
-
-            <!-- Strictly ONE primary CTA per viewport; secondary actions cleanly demoted -->
-            <div class="hero-cta-row reveal-line" style="--stage-delay: 230ms;">
-              <a class="btn btn--primary" href="#funnel">
-                <span>Find My Studio Lane</span>
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m13 6 6 6-6 6" />
-                </svg>
-              </a>
-              <a
-                class="btn btn--secondary"
-                href="https://www.vonkachez.com/shop"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Visit vonkachez.com</span>
-              </a>
-              <a
-                class="btn btn--ghost"
-                href="https://www.instagram.com/vonka_chez/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>@vonka_chez</span>
-              </a>
-            </div>
-
-            <div class="hero-micro-assurance reveal-line" style="--stage-delay: 275ms;">
-              <span><span class="pixel-mark pixel-mark--blue"></span> Direct from Artist Studio</span>
-              <span><span class="pixel-mark pixel-mark--magenta"></span> 72-Hour Glass-Cured Layers</span>
-              <span><span class="pixel-mark pixel-mark--blue"></span> No Intermediary Markup</span>
-            </div>
-
-            <!-- Contextual Provenance Bar -->
-            <div class="glass-panel provenance-strip reveal-line" style="--stage-delay: 320ms;">
-              <div class="provenance-item">
-                <span class="provenance-label">01 · Featured Collaborator</span>
-                <span class="provenance-value">ArtResin Northern Lights</span>
-              </div>
-              <div class="provenance-item">
-                <span class="provenance-label">02 · Atelier Origin</span>
-                <span class="provenance-value">Yardley, Pennsylvania</span>
-              </div>
-              <div class="provenance-item">
-                <span class="provenance-label">03 · Signature Medium</span>
-                <span class="provenance-value">Epoxy &amp; Magic Pigments</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3D Interactive Pour-Resin Monolith (Zero-Gate Reciprocity) -->
-          <div class="glass-panel resin-stage-frame reveal-line" style="--stage-delay: 140ms;">
-            <div class="resin-stage-viewport" id="resin-stage" aria-label="Interactive 3D pour-resin sculpture. Drag to rotate or click to ripple.">
-              <canvas id="resin-webgl"></canvas>
-
-              <div class="stage-hud-top">
-                <span class="stage-pill">
-                  <span class="pixel-mark pixel-mark--magenta"></span>
-                  <span id="stage-preset-code" class="tabular">MP-01 · 3D RESIN</span>
-                </span>
-                <span class="stage-pill">Drag to Orbit · Click to Ripple</span>
-              </div>
-
-              <div class="stage-hud-bottom">
-                <div class="pigment-bar-head">
-                  <span>Live Pour-Resin Pigment Study</span>
-                  <span id="stage-preset-name">Obsidian Aurora</span>
-                </div>
-                <div class="pigment-swatches" role="group" aria-label="Switch 3D resin pigment pour">
-                  <button type="button" class="pigment-btn" data-pigment="aurora" aria-pressed="true">
-                    <span class="pigment-dot" style="background: var(--accent-blue);"></span>
-                    <span>Aurora</span>
-                  </button>
-                  <button type="button" class="pigment-btn" data-pigment="geode" aria-pressed="false">
-                    <span class="pigment-dot" style="background: var(--accent-magenta);"></span>
-                    <span>Geode</span>
-                  </button>
-                  <button type="button" class="pigment-btn" data-pigment="abyss" aria-pressed="false">
-                    <span class="pigment-dot" style="background: var(--swatch-abyss);"></span>
-                    <span>Lacing</span>
-                  </button>
-                  <button type="button" class="pigment-btn" data-pigment="alchemy" aria-pressed="false">
-                    <span class="pigment-dot" style="background: var(--swatch-alchemy);"></span>
-                    <span>Alchemy</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- ACT I — ARRIVAL -->
+    <section class="beat beat--hero" aria-labelledby="hero-title">
+      <div class="hero-kicker">
+        <span class="pixel-glint pixel-glint--blue" aria-hidden="true"></span>
+        <span>Yardley, Pennsylvania</span>
+        <span class="pixel-glint pixel-glint--magenta" aria-hidden="true"></span>
       </div>
+
+      <h1 class="hero-display" id="hero-title">Vonka <em>Chez</em></h1>
+
+      <p class="hero-statement">Resin art, light, and pigment.</p>
+
+      <a class="scroll-cue" href="#craft" aria-label="Scroll to explore">
+        <span>Scroll</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
     </section>
 
-    <div class="container"><div class="resin-divider"></div></div>
-
-    <!-- ====================================================================
-         02. INTERACTIVE VISITOR LANE FUNNEL (Hick's Law + Zeigarnik + URL Sync)
-         ==================================================================== -->
-    <section class="section" id="funnel" aria-labelledby="funnel-heading">
-      <div class="container">
-        <div class="section-header scroll-reveal">
-          <div>
-            <div class="section-kicker">
-              <span class="tabular">01 / 04</span>
-              <span class="pixel-mark pixel-mark--blue"></span>
-              <span>Guided Studio Routing</span>
-            </div>
-            <h2 class="section-title" id="funnel-heading">Choose Your Lane. Step Straight Into the Studio.</h2>
-          </div>
-          <p class="section-subtitle">
-            Every visitor arrives for a different piece of the practice. Pick your intent once — we match your path
-            directly to the right page on <strong>vonkachez.com</strong> or live studio feed on <strong>@vonka_chez</strong>.
-          </p>
-        </div>
-
-        <div class="glass-panel concierge-shell scroll-reveal">
-          <div class="concierge-inner">
-            <!-- Endowed Progress Bar (Starts at 25%) -->
-            <div class="progress-header">
-              <span class="progress-status" id="funnel-progress-label">
-                <span class="pixel-mark pixel-mark--magenta"></span>
-                <span>Step 1 of 3 · Entry Initialized — Select Your Lane</span>
-              </span>
-              <span class="progress-status tabular" id="funnel-progress-pct">25%</span>
-            </div>
-            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="funnel-progressbar">
-              <div class="progress-fill" id="funnel-progress-fill"></div>
-            </div>
-
-            <!-- 4 Distinct Visitor Lanes (Morphs In-Place Routing Pass Below) -->
-            <div class="lane-grid" role="group" aria-label="Select your visitor lane">
-              <button type="button" class="lane-card" data-lane="collect" aria-pressed="true">
-                <div class="lane-card-top">
-                  <span class="lane-index tabular">LANE 01</span>
-                  <span class="lane-dest-badge lane-dest-badge--web">vonkachez.com</span>
-                </div>
-                <h3 class="lane-title">Collect Original Art</h3>
-                <p class="lane-desc">
-                  Acquire ready-to-hang glass-cured resin panels, aurora tables, trays, coasters, and macro photography.
-                </p>
-                <span class="lane-foot">
-                  <span class="pixel-mark pixel-mark--blue"></span>
-                  <span>Collectors &amp; Interior Stylists</span>
-                </span>
-              </button>
-
-              <button type="button" class="lane-card" data-lane="commission" aria-pressed="false">
-                <div class="lane-card-top">
-                  <span class="lane-index tabular">LANE 02</span>
-                  <span class="lane-dest-badge lane-dest-badge--web">Studio Desk</span>
-                </div>
-                <h3 class="lane-title">Bespoke Commission</h3>
-                <p class="lane-desc">
-                  Commission a custom-dimension resin centerpiece, architectural wall geode, or hospitality collaboration.
-                </p>
-                <span class="lane-foot">
-                  <span class="pixel-mark pixel-mark--magenta"></span>
-                  <span>Private Clients &amp; Designers</span>
-                </span>
-              </button>
-
-              <button type="button" class="lane-card" data-lane="pigments" aria-pressed="false">
-                <div class="lane-card-top">
-                  <span class="lane-index tabular">LANE 03</span>
-                  <span class="lane-dest-badge lane-dest-badge--web">Pigments + ArtResin</span>
-                </div>
-                <h3 class="lane-title">Magic Pigments &amp; Craft</h3>
-                <p class="lane-desc">
-                  Shop Vonka’s proprietary Magic Pigments, studio supplies, and step-by-step Northern Lights &amp; lacing tutorials.
-                </p>
-                <span class="lane-foot">
-                  <span class="pixel-mark pixel-mark--blue"></span>
-                  <span>Resin Artists &amp; Makers</span>
-                </span>
-              </button>
-
-              <button type="button" class="lane-card" data-lane="instagram" aria-pressed="false">
-                <div class="lane-card-top">
-                  <span class="lane-index tabular">LANE 04</span>
-                  <span class="lane-dest-badge lane-dest-badge--ig">@vonka_chez IG</span>
-                </div>
-                <h3 class="lane-title">Live Pours &amp; First Drops</h3>
-                <p class="lane-desc">
-                  Watch uncut wet-resin pours, see fresh pieces before they reach the website, and message for press or collabs.
-                </p>
-                <span class="lane-foot">
-                  <span class="pixel-mark pixel-mark--magenta"></span>
-                  <span>Fans, Galleries &amp; Brands</span>
-                </span>
-              </button>
-            </div>
-
-            <!-- Morphing In-Place Routing Pass (Expands contextually without modal jump) -->
-            <div class="routing-stage" id="routing-stage" aria-live="polite">
-              <div class="focus-column">
-                <h3 class="focus-heading" id="focus-step-title">Step 2 · Refine Your Interest</h3>
-                <div class="focus-chips" id="focus-chips" role="group" aria-label="Refine interest inside selected lane"></div>
-                <p class="routing-note" id="routing-note"></p>
-              </div>
-
-              <div class="pass-card" id="routing-pass-card">
-                <div class="pass-meta">
-                  <span id="pass-route-tag">DESTINATION · WWW.VONKACHEZ.COM/SHOP</span>
-                  <span class="tabular" id="pass-code">PASS · VC-01</span>
-                </div>
-                <h3 class="pass-headline" id="pass-headline"></h3>
-                <p class="pass-body" id="pass-body"></p>
-
-                <div class="pass-actions">
-                  <a
-                    id="pass-primary-cta"
-                    class="btn btn--primary"
-                    href="https://www.vonkachez.com/shop"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span id="pass-primary-label">Explore Available Works</span>
-                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12h14" />
-                      <path d="m13 6 6 6-6 6" />
-                    </svg>
-                  </a>
-
-                  <a
-                    id="pass-secondary-cta"
-                    class="btn btn--secondary"
-                    href="https://www.instagram.com/vonka_chez/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span id="pass-secondary-label">Preview Live Drops on IG</span>
-                  </a>
-
-                  <button type="button" class="btn btn--ghost" id="copy-handle-btn" data-copy="@vonka_chez">
-                    <span class="icon-swap" aria-hidden="true">
-                      <svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="9" width="13" height="13" rx="2" />
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                      </svg>
-                      <svg class="icon-alt" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--status-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </span>
-                    <span class="copy-label">Copy @vonka_chez</span>
-                  </button>
-                </div>
-
-                <p class="pass-assurance" id="pass-assurance"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- ACT II — SCROLLYTELLING BEAT -->
+    <section class="beat beat--statement story-reveal" id="craft" aria-labelledby="craft-title">
+      <span class="chapter-index">01</span>
+      <h2 class="statement-heading" id="craft-title">Poured by hand. Cured like glass.</h2>
+      <p class="statement-copy">
+        Layered epoxy, shifting mica, and depth that changes with every angle of light.
+      </p>
+      <div class="space-seam" aria-hidden="true"></div>
     </section>
 
-    <div class="container"><div class="resin-divider"></div></div>
-
-    <!-- ====================================================================
-         03. 3D EXHIBITION PLATES GALLERY (Procedural Resin + Collector Dossier)
-         ==================================================================== -->
-    <section class="section" id="works" aria-labelledby="works-heading">
-      <div class="container">
-        <div class="section-header scroll-reveal">
-          <div>
-            <div class="section-kicker">
-              <span class="tabular">02 / 04</span>
-              <span class="pixel-mark pixel-mark--magenta"></span>
-              <span>Selected Resin Studies</span>
-            </div>
-            <h2 class="section-title" id="works-heading">Six Signature Expressions of the Practice.</h2>
-          </div>
-          <p class="section-subtitle">
-            Tilt any obsidian plate to inspect specular resin gloss. Shortlist works into your Collector Dossier
-            to attach them directly to a studio inquiry — or jump straight to the matching portal.
-          </p>
-        </div>
-
-        <div class="gallery-toolbar scroll-reveal">
-          <div class="filter-pills" role="group" aria-label="Filter exhibition plates">
-            <button type="button" class="focus-chip" data-filter="all" aria-pressed="true">All Studies (06)</button>
-            <button type="button" class="focus-chip" data-filter="collect" aria-pressed="false">Originals</button>
-            <button type="button" class="focus-chip" data-filter="commission" aria-pressed="false">Commissions</button>
-            <button type="button" class="focus-chip" data-filter="pigments" aria-pressed="false">Pigments &amp; Tutorials</button>
-            <button type="button" class="focus-chip" data-filter="instagram" aria-pressed="false">Studio &amp; Journal</button>
-          </div>
-          <span class="section-kicker" style="margin: 0;">
-            <span class="pixel-mark pixel-mark--blue"></span>
-            <span>Hover Plates for 3D Specular Tilt</span>
-          </span>
-        </div>
-
-        <div class="gallery-rail-wrap">
-          <div class="gallery-grid" id="gallery-grid"></div>
-        </div>
+    <!-- ACT III — 3D MAGIC PIGMENTS PREVIEW -->
+    <section class="beat beat--pigments story-reveal" id="pigments" aria-labelledby="pigments-title">
+      <div class="pigment-section-head">
+        <span class="chapter-index">02 · Vonka’s Magic Pigments</span>
+        <h2 class="statement-heading" id="pigments-title">Tilt the resin.</h2>
       </div>
-    </section>
 
-    <div class="container"><div class="resin-divider"></div></div>
-
-    <!-- ====================================================================
-         04. ACQUISITION ARCHITECTURE (3-Tier Choice + Honest Trade-off)
-         ==================================================================== -->
-    <section class="section" id="tiers" aria-labelledby="tiers-heading">
-      <div class="container">
-        <div class="section-header scroll-reveal">
-          <div>
-            <div class="section-kicker">
-              <span class="tabular">03 / 04</span>
-              <span class="pixel-mark pixel-mark--blue"></span>
-              <span>Ways to Collect &amp; Collaborate</span>
-            </div>
-            <h2 class="section-title" id="tiers-heading">Three Clear Entry Points. Zero Guesswork.</h2>
-          </div>
-          <p class="section-subtitle">
-            Whether you are bringing home your first coaster set, acquiring a statement wall geode, or commissioning
-            a custom Northern Lights table, every tier routes directly to Vonka’s studio.
-          </p>
-        </div>
-
-        <div class="tiers-grid scroll-reveal">
-          <!-- Tier 1 -->
-          <article class="glass-panel tier-card">
-            <span class="tier-badge">01 · Studio Objects &amp; Supplies</span>
-            <h3 class="tier-name">Editions &amp; Magic Pigments</h3>
-            <p class="tier-anchor">Available online at vonkachez.com/shop</p>
-            <ul class="tier-list">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Hand-poured resin coasters, trays, and luminous macro photography prints</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Proprietary Magic Pigments curated for mica depth &amp; aurora lacing</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Ready-to-ship studio releases with direct checkout</span>
-              </li>
-            </ul>
-            <div class="tier-footer">
-              <a class="btn btn--secondary" href="https://www.vonkachez.com/shop" target="_blank" rel="noopener noreferrer">
-                <span>Browse Shop Editions</span>
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- Tier 2 (Elevated Recommended Middle Tier) -->
-          <article class="glass-panel tier-card tier-card--featured">
-            <span class="tier-badge" style="border-color: var(--accent-magenta-rim); color: var(--text-primary);">
-              <span class="pixel-mark pixel-mark--magenta"></span>
-              <span>02 · Most Collected · One-of-One</span>
+      <div class="pigment-stage-card">
+        <div
+          class="pigment-viewport"
+          id="pigment-viewport"
+          aria-label="Interactive 3D preview of Vonka's Magic Pigments. Drag up to 45 degrees to tilt."
+        >
+          <canvas id="resin-webgl"></canvas>
+          <div class="viewport-overlay">
+            <span class="overlay-tag">
+              <span class="pixel-glint pixel-glint--magenta" aria-hidden="true"></span>
+              <span id="active-pigment-name">Galactic Blue</span>
             </span>
-            <h3 class="tier-name">Signature Resin Originals</h3>
-            <p class="tier-anchor">Previewed live on @vonka_chez · Released on vonkachez.com</p>
-            <ul class="tier-list">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Multi-layer glass-depth geode panels, ocean wave studies &amp; abstract works</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Signed singular pours — never reproduced, never mass-printed</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Watch the exact pour process unfold in real time on Instagram before claiming</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Archival clear-coat resin sealed for lasting light refraction</span>
-              </li>
-            </ul>
-            <div class="tier-footer">
-              <a class="btn btn--primary" href="https://www.vonkachez.com/shop" target="_blank" rel="noopener noreferrer">
-                <span>View Original Collection</span>
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </a>
-              <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/vonka_chez/" target="_blank" rel="noopener noreferrer">
-                <span>Follow @vonka_chez for Early Drop Previews</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Tier 3 -->
-          <article class="glass-panel tier-card">
-            <span class="tier-badge">03 · Custom &amp; Architectural</span>
-            <h3 class="tier-name">Bespoke Commissions</h3>
-            <p class="tier-anchor">Direct studio consultation · Private &amp; commercial spaces</p>
-            <ul class="tier-list">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Custom Northern Lights tables, sculptural panels &amp; interior installations</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Tailored pigment palette matched to your architectural lighting</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Draft your brief below and deliver straight via email or Instagram DM</span>
-              </li>
-            </ul>
-            <div class="tier-footer">
-              <a class="btn btn--secondary" href="#brief">
-                <span>Build My Commission Brief</span>
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </a>
-            </div>
-          </article>
+            <span class="overlay-tag overlay-tag--hint">Drag to tilt · ±45°</span>
+          </div>
         </div>
 
-        <!-- Honest Studio Ethos / Pratfall Effect -->
-        <div class="glass-panel ethos-strip scroll-reveal">
-          <blockquote class="ethos-quote">
-            “Art with Consciousness — each resin layer is poured to hold stillness, refraction, and a touch of everyday alchemy.”
-          </blockquote>
-          <p class="ethos-tradeoff">
-            <strong style="color: var(--text-primary);">An honest studio boundary:</strong>
-            Every original work is hand-poured and cured over 72+ hours in small batches in Yardley, PA.
-            If you need overnight factory decor, this atelier isn’t built for that — if you want singular,
-            glass-cured permanence with unmistakable depth, you are in the exact right place.
-          </p>
+        <div class="pigment-controls">
+          <div class="pigment-swatches" role="group" aria-label="Choose a Magic Pigment from Vonka's shop">
+            <button type="button" class="pigment-btn" data-pigment="galactic" aria-pressed="true">
+              <span class="pigment-dot" style="background: var(--swatch-galactic); color: var(--swatch-galactic);"></span>
+              <span>Galactic Blue</span>
+            </button>
+            <button type="button" class="pigment-btn" data-pigment="rosegold" aria-pressed="false">
+              <span class="pigment-dot" style="background: var(--swatch-rosegold); color: var(--swatch-rosegold);"></span>
+              <span>Rose Gold</span>
+            </button>
+            <button type="button" class="pigment-btn" data-pigment="ocean" aria-pressed="false">
+              <span class="pigment-dot" style="background: var(--swatch-ocean); color: var(--swatch-ocean);"></span>
+              <span>Ocean Boost</span>
+            </button>
+            <button type="button" class="pigment-btn" data-pigment="teal" aria-pressed="false">
+              <span class="pigment-dot" style="background: var(--swatch-teal); color: var(--swatch-teal);"></span>
+              <span>Golden Teal</span>
+            </button>
+          </div>
+
+          <div class="amount-control">
+            <div class="amount-header">
+              <label for="pigment-amount">Pigment Amount</label>
+              <span class="amount-value tabular" id="pigment-amount-label">78%</span>
+            </div>
+            <input
+              type="range"
+              id="pigment-amount"
+              class="pigment-slider"
+              min="15"
+              max="100"
+              value="78"
+              aria-label="Pigment amount percentage"
+            />
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="container"><div class="resin-divider"></div></div>
+    <!-- ACT IV — TWO DOORS (WEBSITE + INSTAGRAM) -->
+    <section class="beat beat--doors story-reveal" id="enter" aria-labelledby="doors-title">
+      <span class="chapter-index">03</span>
+      <h2 class="statement-heading" id="doors-title">See the work.</h2>
+      <p class="statement-copy">
+        Shop original art and Magic Pigments on the website, or watch new pours live on Instagram.
+      </p>
 
-    <!-- ====================================================================
-         05. INTERACTIVE COMMISSION & INQUIRY BRIEF DRAFTER (Blur-Validate)
-         ==================================================================== -->
-    <section class="section" id="brief" aria-labelledby="brief-heading">
-      <div class="container">
-        <div class="brief-layout scroll-reveal">
-          <div>
-            <div class="section-kicker">
-              <span class="tabular">STUDIO CONCIERGE</span>
-              <span class="pixel-mark pixel-mark--magenta"></span>
-              <span>Zero-Friction Handoff</span>
-            </div>
-            <h2 class="section-title" id="brief-heading">Prepare a Studio Note in 20 Seconds.</h2>
-            <p class="section-subtitle" style="margin-top: var(--space-4);">
-              Commissioning a piece, requesting a collaboration, or asking about an unreleased pour?
-              Compose a clean studio brief below — we format it immediately for <strong>support@vonkachez.com</strong>,
-              <strong>vonkachez.com/contact</strong>, or a one-tap paste into <strong>@vonka_chez</strong> Instagram DM.
-            </p>
+      <div class="doors-row">
+        <a
+          class="door-btn door-btn--website"
+          href="https://www.vonkachez.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="door-title">Website</span>
+          <span class="door-sub">vonkachez.com</span>
+        </a>
 
-            <div class="brief-output" style="margin-top: var(--space-6);">
-              <div class="pass-meta">
-                <span>LIVE FORMATTED STUDIO BRIEF</span>
-                <span class="tabular" id="brief-dossier-tag">0 SAVED STUDIES</span>
-              </div>
-              <pre class="brief-preview-text" id="brief-preview"></pre>
-              <div class="pass-actions" style="margin-top: 0;">
-                <a class="btn btn--primary btn--sm" id="brief-mailto-btn" href="mailto:support@vonkachez.com">
-                  <span>Send via Email</span>
-                  <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-                </a>
-                <button type="button" class="btn btn--secondary btn--sm" id="copy-brief-btn">
-                  <span class="icon-swap" aria-hidden="true">
-                    <svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="9" y="9" width="13" height="13" rx="2" />
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                    </svg>
-                    <svg class="icon-alt" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--status-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </span>
-                  <span class="copy-label">Copy for @vonka_chez DM</span>
-                </button>
-                <a class="btn btn--ghost btn--sm" href="https://www.vonkachez.com/contact" target="_blank" rel="noopener noreferrer">
-                  <span>Open Contact Page</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <form class="glass-panel brief-form" id="brief-form" novalidate>
-            <div class="field-grid">
-              <div class="field-group">
-                <label class="field-label" for="brief-name">Your Name</label>
-                <input
-                  class="field-input"
-                  id="brief-name"
-                  name="name"
-                  type="text"
-                  placeholder="Elena Vance"
-                  autocomplete="name"
-                  required
-                />
-                <span class="field-error" id="err-name" aria-live="polite"></span>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="brief-type">Inquiry Lane</label>
-                <select class="field-select" id="brief-type" name="type">
-                  <option value="Bespoke Resin Commission">Bespoke Resin Commission</option>
-                  <option value="Original Piece Availability">Original Piece Availability</option>
-                  <option value="Magic Pigments / Wholesale">Magic Pigments / Studio Supplies</option>
-                  <option value="Brand Collaboration / Press">Brand Collaboration / Press</option>
-                </select>
-                <span class="field-error" aria-hidden="true"></span>
-              </div>
-            </div>
-
-            <div class="field-grid">
-              <div class="field-group">
-                <label class="field-label" for="brief-palette">Preferred Pigment Direction</label>
-                <select class="field-select" id="brief-palette" name="palette">
-                  <option value="Obsidian Aurora (Cobalt + Magenta Glow)">Obsidian Aurora (Cobalt + Magenta)</option>
-                  <option value="Midnight Geode (Amethyst + Quartz Edge)">Midnight Geode (Amethyst + Quartz)</option>
-                  <option value="Deep Abyss Lacing (Oceanic Cobalt + Pearl)">Deep Abyss Lacing (Cobalt + Pearl)</option>
-                  <option value="Custom Space-Matched Palette">Custom Space-Matched Palette</option>
-                </select>
-                <span class="field-error" aria-hidden="true"></span>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="brief-scale">Approximate Scale</label>
-                <input
-                  class="field-input"
-                  id="brief-scale"
-                  name="scale"
-                  type="text"
-                  placeholder="e.g., 36×48 in wall panel or coffee table"
-                />
-                <span class="field-error" id="err-scale" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="brief-notes">Space, Mood, or Question</label>
-              <textarea
-                class="field-textarea"
-                id="brief-notes"
-                name="notes"
-                placeholder="Share your room lighting, timeline, or which piece from @vonka_chez caught your eye..."
-                required
-              ></textarea>
-              <span class="field-error" id="err-notes" aria-live="polite"></span>
-            </div>
-
-            <div class="pass-actions" style="margin-top: 0;">
-              <button type="submit" class="btn btn--primary">
-                <span>Validate &amp; Copy Brief for IG DM</span>
-              </button>
-              <a
-                class="btn btn--secondary"
-                href="https://www.instagram.com/vonka_chez/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Open @vonka_chez</span>
-              </a>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <div class="container"><div class="resin-divider"></div></div>
-
-    <!-- ====================================================================
-         06. ARTIST MONOGRAPH & PRE-EMPTIVE OBJECTION FAQ
-         ==================================================================== -->
-    <section class="section" id="monograph" aria-labelledby="monograph-heading">
-      <div class="container">
-        <div class="monograph-grid scroll-reveal">
-          <article class="glass-panel monograph-card">
-            <div class="section-kicker" style="margin: 0;">
-              <span class="tabular">04 / 04</span>
-              <span class="pixel-mark pixel-mark--blue"></span>
-              <span>Artist Monograph</span>
-            </div>
-            <h2 class="section-title" id="monograph-heading" style="max-width: 14ch;">
-              Vonka Chez — Yardley, Pennsylvania.
-            </h2>
-            <p class="hero-lead" style="margin: 0; font-size: var(--text-base);">
-              Working from an independent studio along the Delaware River, Vonka Chez merges
-              fluid epoxy alchemy, macro photography, and mixed-media layering into pieces built around
-              <strong>whimsy, stillness, and higher consciousness</strong>.
-            </p>
-            <p style="margin: 0; color: var(--text-secondary); font-size: var(--text-sm);">
-              Recognized across the international resin community through featured collaborations with
-              <strong>ArtResin</strong> (including her signature Northern Lights resin tables and coasters) and her
-              own <strong>Magic Pigments</strong> line, her work bridges fine-art surface depth with generous
-              open-studio education.
-            </p>
-            <div class="pass-actions">
-              <a class="btn btn--secondary btn--sm" href="https://www.vonkachez.com/blog" target="_blank" rel="noopener noreferrer">
-                <span>Read Studio Journal</span>
-              </a>
-              <a
-                class="btn btn--ghost btn--sm"
-                href="https://www.artresin.com/blogs/artresin/northern-lights-resin-table-and-coasters-step-by-step-tutorial"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>ArtResin Feature</span>
-              </a>
-            </div>
-          </article>
-
-          <div>
-            <div class="section-kicker">
-              <span class="pixel-mark pixel-mark--magenta"></span>
-              <span>Studio Clarity · Common Questions</span>
-            </div>
-            <div class="faq-list">
-              <details class="faq-item" open>
-                <summary class="faq-summary">
-                  <span>Should I go to vonkachez.com or @vonka_chez on Instagram?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" /></svg>
-                </summary>
-                <p class="faq-answer">
-                  Visit <strong>vonkachez.com/shop</strong> to purchase available original resin works, macro photography,
-                  and Magic Pigments directly. Follow <strong>@vonka_chez</strong> on Instagram to watch pieces being poured
-                  live, preview upcoming drops before they list online, and message quickly.
-                </p>
-              </details>
-
-              <details class="faq-item">
-                <summary class="faq-summary">
-                  <span>How does a custom resin commission work?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" /></svg>
-                </summary>
-                <p class="faq-answer">
-                  Start by drafting your scale and color mood with the Studio Note builder above, then send it via
-                  <strong>support@vonkachez.com</strong>, <strong>vonkachez.com/contact</strong>, or DM on <strong>@vonka_chez</strong>.
-                  You’ll align on dimensions, pigment palette, and multi-layer curing schedule directly with the studio.
-                </p>
-              </details>
-
-              <details class="faq-item">
-                <summary class="faq-summary">
-                  <span>Where can fellow artists find Magic Pigments and tutorials?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" /></svg>
-                </summary>
-                <p class="faq-answer">
-                  Magic Pigments and studio supplies live at <strong>vonkachez.com/shop</strong>, while pouring reels,
-                  Northern Lights layering tips, and 3D ocean lacing breakdowns appear on <strong>@vonka_chez</strong> and
-                  her featured ArtResin tutorial.
-                </p>
-              </details>
-
-              <details class="faq-item">
-                <summary class="faq-summary">
-                  <span>How long does glass-cured pour resin take before shipping?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" /></svg>
-                </summary>
-                <p class="faq-answer">
-                  Multi-layer resin works cure gradually across 72+ hours per flood coat to achieve true optical glass clarity
-                  and edge permanence. Ready-to-ship shop works dispatch directly from Yardley, PA; custom commissions follow
-                  an agreed curing calendar.
-                </p>
-              </details>
-
-              <details class="faq-item">
-                <summary class="faq-summary">
-                  <span>How do galleries, press, or brands reach out for collaborations?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" /></svg>
-                </summary>
-                <p class="faq-answer">
-                  Email <strong>support@vonkachez.com</strong> or submit through <strong>vonkachez.com/contact</strong>
-                  with your timeline and concept — or send an initial note via <strong>@vonka_chez</strong>.
-                </p>
-              </details>
-            </div>
-          </div>
-        </div>
+        <a
+          class="door-btn door-btn--instagram"
+          href="https://www.instagram.com/vonka_chez/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="door-title">Instagram</span>
+          <span class="door-sub">@vonka_chez</span>
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- ====================================================================
-       07. PEAK-END DUAL PORTAL FOOTER
-       ==================================================================== -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="glass-panel portal-banner scroll-reveal">
-        <div>
-          <div class="section-kicker" style="margin-bottom: var(--space-3);">
-            <span class="pixel-mark pixel-mark--blue"></span>
-            <span>Direct Official Portals</span>
-            <span class="pixel-mark pixel-mark--magenta"></span>
-          </div>
-          <h2 class="section-title" style="max-width: 15ch;">Two Doors. One Studio.</h2>
-          <p class="section-subtitle" style="margin-top: var(--space-3);">
-            Step straight into the online collection or catch the next wet pour before it cures.
-          </p>
-        </div>
-
-        <div class="portal-links">
-          <a class="portal-tile" href="https://www.vonkachez.com/" target="_blank" rel="noopener noreferrer">
-            <span class="lane-dest-badge lane-dest-badge--web" style="align-self: flex-start;">Official Website</span>
-            <strong style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 500;">www.vonkachez.com</strong>
-            <span style="font-size: var(--text-sm); color: var(--text-secondary);">
-              Original Resin Works, Magic Pigments, Macro Photography, Journal &amp; Studio Contact.
-            </span>
-          </a>
-
-          <a class="portal-tile" href="https://www.instagram.com/vonka_chez/" target="_blank" rel="noopener noreferrer">
-            <span class="lane-dest-badge lane-dest-badge--ig" style="align-self: flex-start;">Instagram Atelier</span>
-            <strong style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 500;">@vonka_chez</strong>
-            <span style="font-size: var(--text-sm); color: var(--text-secondary);">
-              Live Pour Reels, Early Drop Previews, Technique Clips &amp; Direct Studio DMs.
-            </span>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span class="tabular" id="year-now">2026</span> VONKA CHEZ STUDIO · YARDLEY, PA · 40.2457° N</span>
-        <div class="footer-links">
-          <a href="https://www.vonkachez.com/shop" target="_blank" rel="noopener noreferrer">Shop</a>
-          <a href="https://www.vonkachez.com/blog" target="_blank" rel="noopener noreferrer">Journal</a>
-          <a href="https://www.vonkachez.com/contact" target="_blank" rel="noopener noreferrer">Contact</a>
-          <a href="https://www.instagram.com/vonka_chez/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <button type="button" id="open-specimen-btn" aria-haspopup="dialog" aria-controls="specimen-drawer">
-            Design Spec (OKLCH)
-          </button>
-        </div>
-      </div>
-    </div>
+    <span>© <span class="tabular" id="year-now">2026</span> Vonka Chez · Yardley, PA</span>
   </footer>
-
-  <!-- Mobile Thumb-Zone Quick-Route Dock (Safe Area Padded) -->
-  <nav class="mobile-dock" aria-label="Quick studio routing">
-    <a class="btn btn--primary btn--sm" href="#funnel">Find Lane</a>
-    <a class="btn btn--secondary btn--sm" href="https://www.vonkachez.com/shop" target="_blank" rel="noopener noreferrer">Website</a>
-    <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/vonka_chez/" target="_blank" rel="noopener noreferrer">@vonka_chez</a>
-  </nav>
-
-  <!-- Shared Stage-Focus Backdrop -->
-  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-
-  <!-- Collector Dossier Slide-Over Drawer (Undo over Confirmation Modals) -->
-  <aside
-    class="glass-panel glass-panel--elevated drawer"
-    id="dossier-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="dossier-title"
-    aria-hidden="true"
-  >
-    <div class="drawer-head">
-      <div>
-        <span class="lane-index">COLLECTOR SHORTLIST</span>
-        <h2 id="dossier-title" style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; margin: 2px 0 0;">
-          Saved Resin Studies
-        </h2>
-      </div>
-      <button type="button" class="btn btn--ghost btn--icon" data-close-drawer aria-label="Close Collector Dossier">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-      </button>
-    </div>
-
-    <div class="dossier-list" id="dossier-list"></div>
-
-    <div class="pass-actions" style="margin-top: auto;">
-      <a class="btn btn--primary" href="#brief" id="dossier-to-brief-btn" style="flex: 1;">
-        <span>Attach to Studio Brief</span>
-      </a>
-    </div>
-  </aside>
-
-  <!-- Live Brand & OKLCH Token Specimen Drawer -->
-  <aside
-    class="glass-panel glass-panel--elevated drawer"
-    id="specimen-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="specimen-title"
-    aria-hidden="true"
-  >
-    <div class="drawer-head">
-      <div>
-        <span class="lane-index">LIVE STYLEGUIDE · TOKENS.CSS</span>
-        <h2 id="specimen-title" style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; margin: 2px 0 0;">
-          Studio Design Specimen
-        </h2>
-      </div>
-      <button type="button" class="btn btn--ghost btn--icon" data-close-drawer aria-label="Close Design Specimen">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-      </button>
-    </div>
-
-    <p style="font-size: var(--text-sm); color: var(--text-secondary); margin: 0;">
-      Engineered in perceptual <strong>OKLCH</strong> with stepped pitch-black obsidian glass elevation,
-      concentric radii (<code>24px → 12px → 8px</code>), zero <code>#000/#FFF</code> halation, and &le;10% high-chroma sparkle budget.
-    </p>
-
-    <div class="swatch-grid">
-      <div class="swatch-tile">
-        <div class="swatch-chip" style="background: var(--bg-canvas);"></div>
-        <div>--bg-canvas<br />oklch(0.118 0.012 272)</div>
-      </div>
-      <div class="swatch-tile">
-        <div class="swatch-chip" style="background: var(--bg-glass-2);"></div>
-        <div>--bg-glass-2<br />oklch(0.188 0.016 272)</div>
-      </div>
-      <div class="swatch-tile">
-        <div class="swatch-chip" style="background: var(--accent-blue);"></div>
-        <div>--accent-blue<br />oklch(0.70 0.155 256)</div>
-      </div>
-      <div class="swatch-tile">
-        <div class="swatch-chip" style="background: var(--accent-magenta);"></div>
-        <div>--accent-magenta<br />oklch(0.70 0.175 334)</div>
-      </div>
-    </div>
-
-    <div class="glass-inner" style="padding: var(--space-4);">
-      <span class="lane-index">TYPOGRAPHY PAIRING</span>
-      <p style="font-family: var(--font-display); font-size: 1.75rem; margin: 6px 0 4px; line-height: 1.08;">
-        Cormorant Garamond <em>Display</em>
-      </p>
-      <p style="font-size: var(--text-sm); color: var(--text-secondary); margin: 0 0 6px;">
-        Plus Jakarta Sans · 1.58 body leading
-      </p>
-      <p class="tabular" style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); margin: 0;">
-        JetBrains Mono · 01 / 04 · 40.2457° N
-      </p>
-    </div>
-  </aside>
-
-  <!-- 5-Second Undo Toast Region -->
-  <div class="toast-region" id="toast-region" role="status" aria-live="polite">
-    <div class="toast-pill">
-      <span id="toast-message">Removed from Collector Dossier.</span>
-      <button type="button" class="btn btn--secondary btn--sm" id="toast-undo-btn" style="min-height: 36px; padding: 0 12px;">
-        Undo
-      </button>
-    </div>
-  </div>
 
   <script type="module" src="./js/app.js"></script>
 </body>
